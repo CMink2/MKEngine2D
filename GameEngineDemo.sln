@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameEngineDemo", "GameEngineDemo\GameEngineDemo.vcxproj", "{49544733-D96D-4F3F-81B3-C82590BCB7C8}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MKEngine_Window", "MKEngine_Window\MKEngine_Window.vcxproj", "{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MK_Code", "MK_Code\MK_Code.vcxitems", "{AC30CD9B-4DF0-4994-8291-C75A7EEDA011}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Debug|x64.ActiveCfg = Debug|x64
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Debug|x64.Build.0 = Debug|x64
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Debug|x86.ActiveCfg = Debug|Win32
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Debug|x86.Build.0 = Debug|Win32
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Release|x64.ActiveCfg = Release|x64
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Release|x64.Build.0 = Release|x64
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Release|x86.ActiveCfg = Release|Win32
+		{49544733-D96D-4F3F-81B3-C82590BCB7C8}.Release|x86.Build.0 = Release|Win32
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Debug|x64.ActiveCfg = Debug|x64
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Debug|x64.Build.0 = Debug|x64
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Debug|x86.ActiveCfg = Debug|Win32
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Debug|x86.Build.0 = Debug|Win32
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Release|x64.ActiveCfg = Release|x64
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Release|x64.Build.0 = Release|x64
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Release|x86.ActiveCfg = Release|Win32
+		{E04DD2ED-35B3-438D-B9EB-D1EA2FB65C26}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {644EB351-EBA4-45CC-A3F9-43CD564AE334}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		MK_Code\MK_Code.vcxitems*{49544733-d96d-4f3f-81b3-c82590bcb7c8}*SharedItemsImports = 4
+		MK_Code\MK_Code.vcxitems*{ac30cd9b-4df0-4994-8291-c75a7eeda011}*SharedItemsImports = 9
+		MK_Code\MK_Code.vcxitems*{e04dd2ed-35b3-438d-b9eb-d1ea2fb65c26}*SharedItemsImports = 4
+	EndGlobalSection
+EndGlobal
