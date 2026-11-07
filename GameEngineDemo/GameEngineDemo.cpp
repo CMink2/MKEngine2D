@@ -18,6 +18,10 @@ BOOL                InitInstance(HINSTANCE, int);
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 
+//애플리케이션 참조 확인.
+MK::Application app;
+
+
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
                      _In_opt_ HINSTANCE hPrevInstance,  //이전 윈도우의 핸들
                      _In_ LPWSTR    lpCmdLine, //문자열 명령
@@ -32,9 +36,6 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
     LoadStringW(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
     LoadStringW(hInstance, IDC_GAMEENGINEDEMO, szWindowClass, MAX_LOADSTRING);
     MyRegisterClass(hInstance);
-
-    //애플리케이션 참조 확인.
-    Application app;
 
     // 애플리케이션 초기화를 수행합니다:
     if (!InitInstance (hInstance, nCmdShow))
@@ -80,7 +81,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
         }
         else 
         {
-			app.test();
+
+            app.Run();
 			//메세지가 없는 경우 게임 로직을 처리한다.
         }
     }
@@ -141,6 +143,8 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
 
+   app.Init(hWnd); //애플리케이션 초기화
+
    return TRUE;
 }
 
@@ -183,31 +187,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			//BeginPaint 함수는 그리기 시작을 알리는 함수로, 그리기 영역을 초기화하고 HDC를 반환합니다.
             HDC hdc = BeginPaint(hWnd, &ps);
 
-            //동적 할당으로 생성된 Brush다 그래서 반드시 사용 후에 지워줘야 한다.
-			HBRUSH hBrush = CreateSolidBrush(RGB(255, 0, 0)); //빨간색 브러시 생성 (배경 색)
-
-			HBRUSH oldBrush = (HBRUSH)SelectObject(hdc, hBrush); //브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
-
-			HPEN hPen = CreatePen(PS_SOLID, 5, RGB(0, 255, 0)); //초록색 펜 생성 (선 색)
-
-			HPEN oldPen = (HPEN)SelectObject(hdc, hPen); //펜 선택 (이거 반환값이 있다. 이전 펜을 반환한다.)
-
-            //DC란 화면에 출력에 필요한 모든 정보를 가지는 구조체이다.
-            //GDI 모듈에 의해 관리된다.
-			//폰트, 굵기, 색상, 펜, 브러시 등과 같은 출력에 필요한 정보들을 가지고 있다.
-
-			Rectangle(hdc, 100, 100, 200, 200); //사각형 그리기
-
-            SelectObject(hdc, oldBrush); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
-
-            SelectObject(hdc, oldPen); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
-			//사용한 브러시 삭제
-			DeleteObject(hBrush);
-
-			//사용한 펜 삭제
-			DeleteObject(hPen);
-
-            Ellipse(hdc, 100, 100, 200, 200); //사각형 그리기
             // TODO: 여기에 hdc를 사용하는 그리기 코드를 추가합니다...
             EndPaint(hWnd, &ps);
         }
