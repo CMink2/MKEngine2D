@@ -1,4 +1,5 @@
 #include "Application.h"
+#include "MKInput.h"
 namespace MK
 {
 	Application::Application()
@@ -15,6 +16,8 @@ namespace MK
 		// 초기화 코드 작성
 		m_hwnd = hwnd;
 		m_hdc = GetDC(hwnd);
+
+		MKInput::Init(); //키보드 입력 초기화
 	}
 	void Application::Run()
 	{
@@ -25,6 +28,10 @@ namespace MK
 	}
 	void Application::Update()
 	{
+		// 업데이트 코드 작성
+		//키보드 입력 업데이트
+		MKInput::Update();
+		//게임 오브젝트 업데이트
 		m_player.Update();
 	}
 	void Application::LateUpdate()

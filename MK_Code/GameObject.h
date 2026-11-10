@@ -1,4 +1,5 @@
 #pragma once
+#include "MKInput.h"
 #include "CommonInclude.h"
 
 namespace MK

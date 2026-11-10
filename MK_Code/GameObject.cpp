@@ -22,19 +22,19 @@ namespace MK
 		// 업데이트 코드 작성
 		//m_speed += 0.01f;
 
-		if (GetAsyncKeyState(VK_LEFT) & 0x8000)
+		if (MKInput::GetKey(KeyCode::Left))
 		{
 			m_x -= 0.1f;
 		}
-		if (GetAsyncKeyState(VK_RIGHT) & 0x8000)
+		if (MKInput::GetKey(KeyCode::Right))
 		{
 			m_x += 0.1f;
 		}
-		if (GetAsyncKeyState(VK_UP) & 0x8000)
+		if (MKInput::GetKey(KeyCode::Up))
 		{
 			m_y -= 0.1f;
 		}
-		if (GetAsyncKeyState(VK_DOWN) & 0x8000)
+		if (MKInput::GetKey(KeyCode::Down))
 		{
 			m_y += 0.1f;
 		}
