@@ -43,7 +43,12 @@ namespace MK
 	private:
 
 		static std::vector<Key> mKeys; //키보드의 입력을 저장할 벡터
-
+		static void CreateKey();
+		static void UpdateKeyState(KeyCode& keyCode);
+		static bool IsKeyDown(KeyCode& keyCode);
+		static void UpdateKeyDown(KeyCode& keyCode);
+		static void UpdateKeyUp(KeyCode& keyCode);
+		static void UpdateKeys();
 	};
 }
 
