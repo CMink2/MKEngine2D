@@ -4,25 +4,64 @@
 namespace MK
 {
 	Application::Application()
+		:
+		m_hwnd(nullptr),
+		m_hdc(nullptr),
+		m_backBufferBitmap(nullptr),
+		m_backBufferDC(nullptr),
+		m_windowWidth(0),
+		m_windowHeight(0),
+		oldBitMap(nullptr)
 	{
 		//생성자 코드 작성
 	}
 	Application::~Application()
 	{
 		//소멸자 코드 작성
+		//백버퍼 원래 종이로 돌리기.
+		DeleteObject(SelectObject(m_backBufferDC, oldBitMap));
+		//만든 DC 제거.
+		DeleteDC(m_backBufferDC);
+
+		//빌린 DC 돌려주기
+		ReleaseDC(m_hwnd, m_hdc);
 	}
 
-	void Application::Init(HWND hwnd)
+	void Application::Init(HWND hwnd, int width, int height)
 	{
 		// 초기화 코드 작성
 		m_hwnd = hwnd;
 		m_hdc = GetDC(hwnd);
+
+		RECT clientRect = { 0, 0, width, height };
+
+		m_windowWidth = width;
+		m_windowHeight = height;
+
+		AdjustWindowRect(&clientRect, WS_OVERLAPPEDWINDOW, true);
+		
+		SetWindowPos(m_hwnd, nullptr, 0, 0, clientRect.right-clientRect.left, clientRect.bottom - clientRect.top, 0);
+		ShowWindow(m_hwnd, true);
+
+		//백버퍼 만들기
+		m_backBufferBitmap = CreateCompatibleBitmap(m_hdc, m_windowWidth, m_windowHeight);
+		m_backBufferDC = CreateCompatibleDC(m_hdc);
+
+		//들고 있던 종이를 큰 종이로 바꿔든다.
+		oldBitMap = (HBITMAP)SelectObject(m_backBufferDC, m_backBufferBitmap);
 
 		MKTime::Init(); //deltaTime 초기화
 		MKInput::Init(); //키보드 입력 초기화
 
 		m_player.SetSpeed(200.0f); //게임 오브젝트 속도 설정
 	}
+
+	void Application::ClearBackBuffer()
+	{
+		//배경 색으로 초기화
+		Rectangle(m_backBufferDC, 0, 0, m_windowWidth, m_windowHeight);
+	}
+
 	void Application::Run()
 	{
 		//동작 코드 작성.
@@ -46,7 +85,12 @@ namespace MK
 	}
 	void Application::Render()
 	{	
-		MKTime::Render(m_hdc); //deltaTime 업데이트
-		m_player.Render(m_hdc);
+		//BackBuffer에 그려주기.
+		ClearBackBuffer();
+		MKTime::Render(m_backBufferDC); //deltaTime 업데이트
+		m_player.Render(m_backBufferDC);
+
+		//실제 화면으로 교체
+		BitBlt(m_hdc, 0, 0, m_windowWidth, m_windowHeight, m_backBufferDC, 0, 0, SRCCOPY);
 	}
 }

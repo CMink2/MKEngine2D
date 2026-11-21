@@ -10,7 +10,7 @@ namespace MK
 		Application();
 		~Application();
 
-		void Init(HWND hwnd);
+		void Init(HWND hwnd, int width, int height);
 		void Run();				//게임 루프 동안 동작할 함수.
 
 		void Update();			//프레임마다 동작할 함수.
@@ -19,6 +19,17 @@ namespace MK
 	private :
 		HWND m_hwnd;			//윈도우 핸들.
 		HDC m_hdc;				//윈도우 DC 핸들.
+
+        HBITMAP m_backBufferBitmap;
+        HDC m_backBufferDC;
+        int m_windowWidth;
+        int m_windowHeight;
+
+		//BackBufferDC가 들고 있던 원래 종이.
+		HBITMAP oldBitMap;
+
+		void ClearBackBuffer();
+
 
 		GameObject m_player;		//게임 오브젝트.
 	};

@@ -143,7 +143,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
 
-   app.Init(hWnd); //애플리케이션 초기화
+   app.Init(hWnd, 1600, 900); //애플리케이션 초기화
 
    return TRUE;
 }
