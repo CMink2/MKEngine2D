@@ -20,23 +20,21 @@ namespace MK
 	void GameObject::Update()
 	{
 		// 업데이트 코드 작성
-		//m_speed += 0.01f;
-
 		if (MKInput::GetKey(KeyCode::Left))
 		{
-			m_x -= 0.1f;
+			m_x -= m_speed * MK::MKTime::GetDeltaTime();
 		}
 		if (MKInput::GetKey(KeyCode::Right))
 		{
-			m_x += 0.1f;
+			m_x += m_speed * MK::MKTime::GetDeltaTime();
 		}
 		if (MKInput::GetKey(KeyCode::Up))
 		{
-			m_y -= 0.1f;
+			m_y -= m_speed * MK::MKTime::GetDeltaTime();
 		}
 		if (MKInput::GetKey(KeyCode::Down))
 		{
-			m_y += 0.1f;
+			m_y += m_speed * MK::MKTime::GetDeltaTime();
 		}
 	}
 

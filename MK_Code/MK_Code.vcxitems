@@ -18,10 +18,12 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)CommonInclude.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)GameObject.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)MKInput.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)MKTime.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)Application.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)GameObject.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)MKInput.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)MKTime.cpp" />
   </ItemGroup>
 </Project>
