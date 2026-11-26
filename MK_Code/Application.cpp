@@ -1,6 +1,7 @@
 #include "Application.h"
 #include "MKInput.h"
 #include "MKTime.h"
+#include "SceneManager.h"
 namespace MK
 {
 	Application::Application()
@@ -53,13 +54,20 @@ namespace MK
 		MKTime::Init(); //deltaTime 초기화
 		MKInput::Init(); //키보드 입력 초기화
 
-		m_player.SetSpeed(200.0f); //게임 오브젝트 속도 설정
+		//SceneManager 초기화.
+		SceneManager::Init();
 	}
 
 	void Application::ClearBackBuffer()
 	{
 		//배경 색으로 초기화
 		Rectangle(m_backBufferDC, 0, 0, m_windowWidth, m_windowHeight);
+	}
+
+	void Application::CopyRenderTarget()
+	{
+		//실제 화면으로 교체
+		BitBlt(m_hdc, 0, 0, m_windowWidth, m_windowHeight, m_backBufferDC, 0, 0, SRCCOPY);
 	}
 
 	void Application::Run()
@@ -74,23 +82,25 @@ namespace MK
 		// 업데이트 코드 작성
 		//키보드 입력 업데이트
 		MKInput::Update();
-		//게임 오브젝트 업데이트
-		m_player.Update();
+		//SceneManager 업데이트.
+		SceneManager::Update();
 
 		MKTime::Update(); //deltaTime 업데이트
 	}
 	void Application::LateUpdate()
 	{
 		// 후처리 업데이트 코드 작성
+		//SceneManager 업데이트.
+		SceneManager::LateUpdate();
 	}
 	void Application::Render()
 	{	
 		//BackBuffer에 그려주기.
 		ClearBackBuffer();
 		MKTime::Render(m_backBufferDC); //deltaTime 업데이트
-		m_player.Render(m_backBufferDC);
+		//SceneManager 업데이트.
+		SceneManager::Render(m_backBufferDC);
 
-		//실제 화면으로 교체
-		BitBlt(m_hdc, 0, 0, m_windowWidth, m_windowHeight, m_backBufferDC, 0, 0, SRCCOPY);
+		CopyRenderTarget();
 	}
 }
