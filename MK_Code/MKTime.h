@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "CommonInclude.h"
 
 namespace MK
@@ -6,16 +6,16 @@ namespace MK
 	class MKTime
 	{
 	public:
-		static float GetDeltaTime(); //deltaTimeÀ» ¹İÈ¯ÇÏ´Â Á¤Àû ÇÔ¼ö
-		static void Init(); //deltaTimeÀ» ÃÊ±âÈ­ÇÏ´Â Á¤Àû ÇÔ¼ö
-		static void Update(); //deltaTimeÀ» ¾÷µ¥ÀÌÆ®ÇÏ´Â Á¤Àû ÇÔ¼ö
-		static void Render(HDC hdc); //deltaTimeÀ» Ãâ·ÂÇÏ´Â Á¤Àû ÇÔ¼ö
+		static float GetDeltaTime(); //deltaTimeì„ ë°˜í™˜í•˜ëŠ” ì •ì  í•¨ìˆ˜
+		static void Init(); //deltaTimeì„ ì´ˆê¸°í™”í•˜ëŠ” ì •ì  í•¨ìˆ˜
+		static void Update(); //deltaTimeì„ ì—…ë°ì´íŠ¸í•˜ëŠ” ì •ì  í•¨ìˆ˜
+		static void Render(HDC hdc); //deltaTimeì„ ì¶œë ¥í•˜ëŠ” ì •ì  í•¨ìˆ˜
 
 	private:
-		static float m_deltaTime; //deltaTimeÀ» ÀúÀåÇÏ´Â Á¤Àû º¯¼ö
-		static LARGE_INTEGER m_frequency; //Äõ¸® ¼º´É Ä«¿îÅÍÀÇ ÁÖÆÄ¼ö¸¦ ÀúÀåÇÏ´Â Á¤Àû º¯¼ö
-		static LARGE_INTEGER m_lastTime; //ÀÌÀü ÇÁ·¹ÀÓÀÇ ½Ã°£À» ÀúÀåÇÏ´Â Á¤Àû º¯¼ö
-		static LARGE_INTEGER m_currentTime; //ÇöÀç ÇÁ·¹ÀÓÀÇ ½Ã°£À» ÀúÀåÇÏ´Â Á¤Àû º¯¼ö
+		static float m_deltaTime; //deltaTimeì„ ì €ì¥í•˜ëŠ” ì •ì  ë³€ìˆ˜
+		static LARGE_INTEGER m_frequency; //ì¿¼ë¦¬ ì„±ëŠ¥ ì¹´ìš´í„°ì˜ ì£¼íŒŒìˆ˜ë¥¼ ì €ì¥í•˜ëŠ” ì •ì  ë³€ìˆ˜
+		static LARGE_INTEGER m_lastTime; //ì´ì „ í”„ë ˆì„ì˜ ì‹œê°„ì„ ì €ì¥í•˜ëŠ” ì •ì  ë³€ìˆ˜
+		static LARGE_INTEGER m_currentTime; //í˜„ì¬ í”„ë ˆì„ì˜ ì‹œê°„ì„ ì €ì¥í•˜ëŠ” ì •ì  ë³€ìˆ˜
 	};
 }
 

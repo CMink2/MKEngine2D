@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "CommonInclude.h"
 #include "GameObject.h"
 
@@ -11,21 +11,21 @@ namespace MK
 		~Application();
 
 		void Init(HWND hwnd, int width, int height);
-		void Run();				//°ÔÀÓ ·çÇÁ µ¿¾È µ¿ÀÛÇÒ ÇÔ¼ö.
+		void Run();				//ê²Œì„ ë£¨í”„ ë™ì•ˆ ë™ì‘í•  í•¨ìˆ˜.
 
-		void Update();			//ÇÁ·¹ÀÓ¸¶´Ù µ¿ÀÛÇÒ ÇÔ¼ö.
-		void LateUpdate();		//ÇÁ·¹ÀÓ¸¶´Ù µ¿ÀÛÇÒ ÇÔ¼ö. Update ÀÌÈÄ¿¡ µ¿ÀÛ.
-		void Render();			//ÇÁ·¹ÀÓ¸¶´Ù µ¿ÀÛÇÒ ÇÔ¼ö. LateUpdate ÀÌÈÄ¿¡ µ¿ÀÛ. (±×¸®±â Àü¿ë)
+		void Update();			//í”„ë ˆì„ë§ˆë‹¤ ë™ì‘í•  í•¨ìˆ˜.
+		void LateUpdate();		//í”„ë ˆì„ë§ˆë‹¤ ë™ì‘í•  í•¨ìˆ˜. Update ì´í›„ì— ë™ì‘.
+		void Render();			//í”„ë ˆì„ë§ˆë‹¤ ë™ì‘í•  í•¨ìˆ˜. LateUpdate ì´í›„ì— ë™ì‘. (ê·¸ë¦¬ê¸° ì „ìš©)
 	private :
-		HWND m_hwnd;			//À©µµ¿ì ÇÚµé.
-		HDC m_hdc;				//À©µµ¿ì DC ÇÚµé.
+		HWND m_hwnd;			//ìœˆë„ìš° í•¸ë“¤.
+		HDC m_hdc;				//ìœˆë„ìš° DC í•¸ë“¤.
 
         HBITMAP m_backBufferBitmap;
         HDC m_backBufferDC;
         int m_windowWidth;
         int m_windowHeight;
 
-		//BackBufferDC°¡ µé°í ÀÖ´ø ¿ø·¡ Á¾ÀÌ.
+		//BackBufferDCê°€ ë“¤ê³  ìˆë˜ ì›ë˜ ì¢…ì´.
 		HBITMAP oldBitMap;
 
 		void ClearBackBuffer();
@@ -34,7 +34,7 @@ namespace MK
 		
 		//SceneManager
 
-		GameObject m_player;		//°ÔÀÓ ¿ÀºêÁ§Æ®.
+		GameObject m_player;		//ê²Œì„ ì˜¤ë¸Œì íŠ¸.
 	};
 }
 

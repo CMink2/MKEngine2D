@@ -1,0 +1,5 @@
+root = true
+
+# C/C++ 소스는 UTF-8(BOM)으로 저장한다.
+[*.{h,hpp,cpp,c,inl}]
+charset = utf-8-bom

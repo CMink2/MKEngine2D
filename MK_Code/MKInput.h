@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "CommonInclude.h"
 namespace MK
 {
@@ -14,35 +14,35 @@ namespace MK
 	{
 		Q, W, E, R, T, Y, U, I, O, P, 
 		A, S, D, F, G, H, J, K, L, 
-		Z, X, C, V, B, N, M, //¿µ¹®ÀÚ
-		Up, Down, Left, Right, //¹æÇâÅ°
+		Z, X, C, V, B, N, M, //ì˜ë¬¸ì
+		Up, Down, Left, Right, //ë°©í–¥í‚¤
 		End
 	};
 
 	class MKInput
 	{
 	public:
-		//Å°º¸µåÀÇ ÀÔ·ÂÀ» ÀúÀåÇÒ ±¸Á¶Ã¼.
+		//í‚¤ë³´ë“œì˜ ì…ë ¥ì„ ì €ì¥í•  êµ¬ì¡°ì²´.
 		struct Key 
 		{
-			KeyCode keyCode; //Å°º¸µåÀÇ Å° ÄÚµå
-			KeyState state; //Å°º¸µåÀÇ »óÅÂ
-			bool isPressed; //Å°º¸µå°¡ ´­·ÁÀÖ´ÂÁö ¿©ºÎ
+			KeyCode keyCode; //í‚¤ë³´ë“œì˜ í‚¤ ì½”ë“œ
+			KeyState state; //í‚¤ë³´ë“œì˜ ìƒíƒœ
+			bool isPressed; //í‚¤ë³´ë“œê°€ ëˆŒë ¤ìˆëŠ”ì§€ ì—¬ë¶€
 		};
 		MKInput();
 		~MKInput();
 
-		static void Init(); //Å°º¸µå ÀÔ·Â ÃÊ±âÈ­ ÇÔ¼ö
-		static void Update(); //Å°º¸µå ÀÔ·Â ¾÷µ¥ÀÌÆ® ÇÔ¼ö
+		static void Init(); //í‚¤ë³´ë“œ ì…ë ¥ ì´ˆê¸°í™” í•¨ìˆ˜
+		static void Update(); //í‚¤ë³´ë“œ ì…ë ¥ ì—…ë°ì´íŠ¸ í•¨ìˆ˜
 
-		static bool GetKeyDown(KeyCode keyCode); //Å°º¸µå°¡ ´­·È´ÂÁö ¿©ºÎ¸¦ ¹İÈ¯ÇÏ´Â ÇÔ¼ö
-		static bool GetKeyUp(KeyCode keyCode); //Å°º¸µå°¡ ¶¼¾îÁ³´ÂÁö ¿©ºÎ¸¦ ¹İÈ¯ÇÏ´Â ÇÔ¼ö
-		static bool GetKey(KeyCode keyCode); //Å°º¸µå°¡ ´­·ÁÀÖ´ÂÁö ¿©ºÎ¸¦ ¹İÈ¯ÇÏ´Â ÇÔ¼ö
+		static bool GetKeyDown(KeyCode keyCode); //í‚¤ë³´ë“œê°€ ëˆŒë ¸ëŠ”ì§€ ì—¬ë¶€ë¥¼ ë°˜í™˜í•˜ëŠ” í•¨ìˆ˜
+		static bool GetKeyUp(KeyCode keyCode); //í‚¤ë³´ë“œê°€ ë–¼ì–´ì¡ŒëŠ”ì§€ ì—¬ë¶€ë¥¼ ë°˜í™˜í•˜ëŠ” í•¨ìˆ˜
+		static bool GetKey(KeyCode keyCode); //í‚¤ë³´ë“œê°€ ëˆŒë ¤ìˆëŠ”ì§€ ì—¬ë¶€ë¥¼ ë°˜í™˜í•˜ëŠ” í•¨ìˆ˜
 		
 
 	private:
 
-		static std::vector<Key> mKeys; //Å°º¸µåÀÇ ÀÔ·ÂÀ» ÀúÀåÇÒ º¤ÅÍ
+		static std::vector<Key> mKeys; //í‚¤ë³´ë“œì˜ ì…ë ¥ì„ ì €ì¥í•  ë²¡í„°
 		static void CreateKey();
 		static void UpdateKeyState(KeyCode& keyCode);
 		static bool IsKeyDown(KeyCode& keyCode);

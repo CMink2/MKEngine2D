@@ -1,5 +1,5 @@
-//°ø¿ëÀ¸·Î »ç¿ëµÇ´Â Includeµé Á¤¸®ÇÑ Çì´õÆÄÀÏ.
+ï»¿//ê³µìš©ìœ¼ë¡œ ì‚¬ìš©ë˜ëŠ” Includeë“¤ ì •ë¦¬í•œ í—¤ë”íŒŒì¼.
 
 #include <Windows.h>
 #include <vector>
-#include <string> // std::wstring, std::to_wstring Ãß°¡
+#include <string> // std::wstring, std::to_wstring ì¶”ê°€

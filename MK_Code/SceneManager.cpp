@@ -1,8 +1,8 @@
-#include "SceneManager.h"
+ï»¿#include "SceneManager.h"
 
 namespace MK 
 {
-	//ÃÊ±âÈ­ ÇØÁÖ±â.
+	//ì´ˆê¸°í™” í•´ì£¼ê¸°.
 	std::vector<Scene*> SceneManager::mScenes = {};
 	Scene* SceneManager::activeScene = nullptr;
 	void SceneManager::Init()

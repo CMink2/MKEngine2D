@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "MKInput.h"
 #include "MKTime.h"
 #include "CommonInclude.h"
@@ -18,11 +18,11 @@ namespace MK
 		float GetSpeed() { return m_speed; }
 
 	private:
-		//°ÔÀÓ ¿ÀºêÁ§Æ®ÀÇ À§Ä¡
+		//ê²Œì„ ì˜¤ë¸Œì íŠ¸ì˜ ìœ„ì¹˜
 		float m_x = 0.0f;
 		float m_y = 0.0f;
 
-		float m_speed = 0.0f; //°ÔÀÓ ¿ÀºêÁ§Æ®ÀÇ ¼Óµµ
+		float m_speed = 0.0f; //ê²Œì„ ì˜¤ë¸Œì íŠ¸ì˜ ì†ë„
 	};
 }
 

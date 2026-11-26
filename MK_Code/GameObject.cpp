@@ -1,14 +1,14 @@
-#include "GameObject.h"
+ï»¿#include "GameObject.h"
 namespace MK
 {
 	GameObject::GameObject()
 	{
-		//»ı¼ºÀÚ ÄÚµå ÀÛ¼º
+		//ìƒì„±ì ì½”ë“œ ì‘ì„±
 	}
 
 	GameObject::~GameObject()
 	{
-		//¼Ò¸êÀÚ ÄÚµå ÀÛ¼º
+		//ì†Œë©¸ì ì½”ë“œ ì‘ì„±
 	}
 
 	void GameObject::Init()
@@ -19,7 +19,7 @@ namespace MK
 
 	void GameObject::Update()
 	{
-		// ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
+		// ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
 		if (MKInput::GetKey(KeyCode::Left))
 		{
 			m_x -= m_speed * MK::MKTime::GetDeltaTime();
@@ -40,24 +40,24 @@ namespace MK
 
 	void GameObject::LateUpdate()
 	{
-		// ÈÄÃ³¸® ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
+		// í›„ì²˜ë¦¬ ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
 	}
 
 	void GameObject::Render(HDC hdc)
 	{
-		//±×¸®±â ÄÚµå ÀÛ¼º
-		//µ¿Àû ÇÒ´çÀ¸·Î »ı¼ºµÈ Brush´Ù ±×·¡¼­ ¹İµå½Ã »ç¿ë ÈÄ¿¡ Áö¿öÁà¾ß ÇÑ´Ù.
-		HBRUSH hBrush = CreateSolidBrush(RGB(255, 0, 0)); //»¡°£»ö ºê·¯½Ã »ı¼º (¹è°æ »ö)
-		HBRUSH oldBrush = (HBRUSH)SelectObject(hdc, hBrush); //ºê·¯½Ã ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ºê·¯½Ã¸¦ ¹İÈ¯ÇÑ´Ù.)
-		HPEN hPen = CreatePen(PS_SOLID, 5, RGB(0, 255, 0)); //ÃÊ·Ï»ö Ææ »ı¼º (¼± »ö)
-		HPEN oldPen = (HPEN)SelectObject(hdc, hPen); //Ææ ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ÆæÀ» ¹İÈ¯ÇÑ´Ù.)
+		//ê·¸ë¦¬ê¸° ì½”ë“œ ì‘ì„±
+		//ë™ì  í• ë‹¹ìœ¼ë¡œ ìƒì„±ëœ Brushë‹¤ ê·¸ë˜ì„œ ë°˜ë“œì‹œ ì‚¬ìš© í›„ì— ì§€ì›Œì¤˜ì•¼ í•œë‹¤.
+		HBRUSH hBrush = CreateSolidBrush(RGB(255, 0, 0)); //ë¹¨ê°„ìƒ‰ ë¸ŒëŸ¬ì‹œ ìƒì„± (ë°°ê²½ ìƒ‰)
+		HBRUSH oldBrush = (HBRUSH)SelectObject(hdc, hBrush); //ë¸ŒëŸ¬ì‹œ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ ë¸ŒëŸ¬ì‹œë¥¼ ë°˜í™˜í•œë‹¤.)
+		HPEN hPen = CreatePen(PS_SOLID, 5, RGB(0, 255, 0)); //ì´ˆë¡ìƒ‰ íœ ìƒì„± (ì„  ìƒ‰)
+		HPEN oldPen = (HPEN)SelectObject(hdc, hPen); //íœ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ íœì„ ë°˜í™˜í•œë‹¤.)
 
-		Rectangle(hdc, 100 + m_x, 100 + m_y, 200 + m_x, 200 + m_y); //»ç°¢Çü ±×¸®±â
+		Rectangle(hdc, 100 + m_x, 100 + m_y, 200 + m_x, 200 + m_y); //ì‚¬ê°í˜• ê·¸ë¦¬ê¸°
 
-		SelectObject(hdc, oldBrush); //ÀÌÀü ºê·¯½Ã ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ºê·¯½Ã¸¦ ¹İÈ¯ÇÑ´Ù.)
-		SelectObject(hdc, oldPen); //ÀÌÀü ºê·¯½Ã ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ºê·¯½Ã¸¦ ¹İÈ¯ÇÑ´Ù.)
-		DeleteObject(hBrush);		//»ç¿ëÇÑ ºê·¯½Ã »èÁ¦
-		DeleteObject(hPen);			//»ç¿ëÇÑ Ææ »èÁ¦
+		SelectObject(hdc, oldBrush); //ì´ì „ ë¸ŒëŸ¬ì‹œ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ ë¸ŒëŸ¬ì‹œë¥¼ ë°˜í™˜í•œë‹¤.)
+		SelectObject(hdc, oldPen); //ì´ì „ ë¸ŒëŸ¬ì‹œ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ ë¸ŒëŸ¬ì‹œë¥¼ ë°˜í™˜í•œë‹¤.)
+		DeleteObject(hBrush);		//ì‚¬ìš©í•œ ë¸ŒëŸ¬ì‹œ ì‚­ì œ
+		DeleteObject(hPen);			//ì‚¬ìš©í•œ íœ ì‚­ì œ
 	}
 
 }
