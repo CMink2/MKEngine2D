@@ -8,10 +8,18 @@ MK::Scene::Scene()
 
 MK::Scene::~Scene()
 {
+	for(GameObject* obj : m_gameObjects)
+	{
+		delete obj;
+	}
 }
 
 void MK::Scene::Init()
 {
+	for (GameObject* obj : m_gameObjects)
+	{
+		obj->Init();
+	}
 }
 
 void MK::Scene::Update()
@@ -36,4 +44,14 @@ void MK::Scene::Render(HDC hdc)
 	{
 		obj->Render(hdc);
 	}
+}
+
+void MK::Scene::AddGameObject(GameObject* obj)
+{
+	if (obj == nullptr)
+	{
+		MessageBox(nullptr, L"게임 오브젝트가 nullptr입니다.", L"GameObject 추가 오류", MB_OK);
+		return;
+	}
+	m_gameObjects.push_back(obj);
 }

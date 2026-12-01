@@ -8,10 +8,12 @@ namespace MK
 	public:
 		Entity();
 		virtual ~Entity();
-		void Init();
-		void Update();
-		void LateUpdate();
-		void Render(HDC hdc);
+		virtual void Init();
+		virtual void Update();
+		virtual void LateUpdate();
+		virtual void Render(HDC hdc);
+
+		void SetName(const std::wstring& name);
 	private:
 		std::wstring m_name;
 	};

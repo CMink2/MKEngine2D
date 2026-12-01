@@ -30,11 +30,6 @@ namespace MK
 
 		void ClearBackBuffer();
 		void CopyRenderTarget();
-
-		
-		//SceneManager
-
-		GameObject m_player;		//게임 오브젝트.
 	};
 }
 

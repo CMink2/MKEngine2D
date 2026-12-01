@@ -1,36 +1,52 @@
 #include "SceneManager.h"
+#include "SceneLoader.h"
 
 namespace MK 
 {
 	//초기화 해주기.
-	std::vector<Scene*> SceneManager::mScenes = {};
+	std::map<std::wstring, Scene*> SceneManager::mScenes = {};
 	Scene* SceneManager::activeScene = nullptr;
-	void SceneManager::Init()
-	{
 
+	void SceneManager::Init()
+	{		
+		//Scene 꼭 여기서 불러와야됨.
+		LoadScene();
+
+		//활성화 Scene 초기화.
+		activeScene = mScenes[L"PlayScene"];
+		activeScene->Init();
 	}
 
 	void SceneManager::Update()
 	{
-		for (Scene* currentscene : mScenes)
+		if (activeScene == nullptr)
 		{
-			currentscene->Update();
+			MessageBox(nullptr, L"활성화 된 창이 없습니다.", L"SceneManager 오류", MB_OK);
+			return;
 		}
+
+		activeScene->Update();
 	}
 
 	void SceneManager::LateUpdate()
 	{
-		for (Scene* currentscene : mScenes)
+		if (activeScene == nullptr)
 		{
-			currentscene->LateUpdate();
+			MessageBox(nullptr, L"활성화 된 창이 없습니다.", L"SceneManager 오류", MB_OK);
+			return;
 		}
+
+		activeScene->LateUpdate();
 	}
 
 	void SceneManager::Render(HDC hdc)
 	{
-		for (Scene* currentscene : mScenes)
+		if (activeScene == nullptr)
 		{
-			currentscene->Render(hdc);
+			MessageBox(nullptr, L"활성화 된 창이 없습니다.", L"SceneManager 오류", MB_OK);
+			return;
 		}
+
+		activeScene->Render(hdc);
 	}
 }
