@@ -57,7 +57,7 @@ namespace MK
 			key.keyCode = (KeyCode)i;
 			key.state = KeyState::None;
 			key.isPressed = false;
-			mKeys.push_back(key);
+			mKeys[i] = key;
 		}
 	}
 

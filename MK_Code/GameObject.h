@@ -3,6 +3,7 @@
 #include "MKTime.h"
 #include "CommonInclude.h"
 #include "Entity.h"
+#include "Transform.h"
 
 namespace MK
 {
@@ -15,12 +16,11 @@ namespace MK
 		virtual void Update() override;
 		virtual void LateUpdate() override;
 		virtual void Render(HDC hdc) override;
-		
-		//게임 오브젝트의 위치
-		float m_x = 0.0f;
-		float m_y = 0.0f;
+
+		Transform& GetTransform() { return m_transform; }
+
 	private:
 
-		float m_speed = 0.0f; //게임 오브젝트의 속도
+		Transform m_transform;
 	};
 }

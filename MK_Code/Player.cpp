@@ -2,9 +2,7 @@
 
 void MK::Player::Init()
 {
-	//위치 초기화.
-	m_x = 0.0f;
-	m_y = 0.0f;
+	GetTransform().Init(); // Transform 초기화
 
 	SetSpeed(200.0f); // 플레이어 속도 설정
 }
@@ -14,19 +12,19 @@ void MK::Player::Update()
 	// 업데이트 코드 작성
 	if (MKInput::GetKey(KeyCode::Left))
 	{
-		m_x -= m_speed * MK::MKTime::GetDeltaTime();
+		GetTransform().SetPosition(GetTransform().GetPosition().GetX() - m_speed * MK::MKTime::GetDeltaTime(), GetTransform().GetPosition().GetY());
 	}
 	if (MKInput::GetKey(KeyCode::Right))
 	{
-		m_x += m_speed * MK::MKTime::GetDeltaTime();
+		GetTransform().SetPosition(GetTransform().GetPosition().GetX() + m_speed * MK::MKTime::GetDeltaTime(), GetTransform().GetPosition().GetY());
 	}
 	if (MKInput::GetKey(KeyCode::Up))
 	{
-		m_y -= m_speed * MK::MKTime::GetDeltaTime();
+		GetTransform().SetPosition(GetTransform().GetPosition().GetX(), GetTransform().GetPosition().GetY() - m_speed * MK::MKTime::GetDeltaTime());
 	}
 	if (MKInput::GetKey(KeyCode::Down))
 	{
-		m_y += m_speed * MK::MKTime::GetDeltaTime();
+		GetTransform().SetPosition(GetTransform().GetPosition().GetX(), GetTransform().GetPosition().GetY() + m_speed * MK::MKTime::GetDeltaTime());
 	}
 }
 
@@ -44,7 +42,7 @@ void MK::Player::Render(HDC hdc)
 	HPEN hPen = CreatePen(PS_SOLID, 5, RGB(0, 255, 0)); //초록색 펜 생성 (선 색)
 	HPEN oldPen = (HPEN)SelectObject(hdc, hPen); //펜 선택 (이거 반환값이 있다. 이전 펜을 반환한다.)
 
-	Rectangle(hdc, 100 + m_x, 100 + m_y, 200 + m_x, 200 + m_y); //사각형 그리기
+	Rectangle(hdc, 100 + GetTransform().GetPosition().GetX(), 100 + GetTransform().GetPosition().GetY(), 200 + GetTransform().GetPosition().GetX(), 200 + GetTransform().GetPosition().GetY()); //사각형 그리기
 
 	SelectObject(hdc, oldBrush); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
 	SelectObject(hdc, oldPen); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
