@@ -2,7 +2,13 @@
 
 MK::PlayScene::PlayScene()
 {
-	AddGameObject(new Player());
+	//¹è°æ ¾À ¸ÕÀú µé¾î°¡¾ßµÊ.
+	m_backGroundImage = new GameObject();
+	m_backGroundImage->GetSpriteRenderer().ImageLoad(L"../MK_Code/Image/SceneImage/SceneImage_titleBackGround.png");
+	AddGameObject(m_backGroundImage);
+
+	m_player = new Player();
+	AddGameObject(m_player);
 }
 
 MK::PlayScene::~PlayScene()

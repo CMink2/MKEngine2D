@@ -21,8 +21,17 @@ namespace MK
 		Transform& GetTransform() { return m_transform; }
 		SpriteRenderer& GetSpriteRenderer() { return m_spriteRenderer; }
 
+		void SetWidth(float width) { m_width = width; }
+		void SetHeight(float height) { m_height = height; }
+
+		float GetWidth() { return m_width; }
+		float GetHeight() { return m_height; }
+
 	private:
 		SpriteRenderer m_spriteRenderer;
 		Transform m_transform;
+
+		float m_width;
+		float m_height;
 	};
 }

@@ -8,6 +8,10 @@ namespace MK
 	public:
 		PlayScene();
 		~PlayScene();
+
+	private:
+		Player* m_player;
+		GameObject* m_backGroundImage;
 	};
 }
 

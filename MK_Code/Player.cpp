@@ -2,8 +2,10 @@
 
 void MK::Player::Init()
 {
-	GetTransform().Init(); // Transform 초기화
-	GetSpriteRenderer().SetGameObject(this); // SpriteRenderer에 GameObject 설정
+	GameObject::Init();
+	//플레이어 크기 설정
+	SetWidth(100);
+	SetHeight(100);
 
 	SetSpeed(200.0f); // 플레이어 속도 설정
 }
@@ -36,5 +38,5 @@ void MK::Player::LateUpdate()
 
 void MK::Player::Render(HDC hdc)
 {
-	GetSpriteRenderer().SpriteRender(hdc); // 플레이어 렌더링
+
 }

@@ -8,6 +8,9 @@
 #define MAX_LOADSTRING 100
 
 // 전역 변수:
+ULONG_PTR gpToken;
+Gdiplus::GdiplusStartupInput gpsi;
+
 HINSTANCE hInst;                                // 현재 인스턴스입니다.
 WCHAR szTitle[MAX_LOADSTRING];                  // 제목 표시줄 텍스트입니다.
 WCHAR szWindowClass[MAX_LOADSTRING];            // 기본 창 클래스 이름입니다.
@@ -87,6 +90,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
         }
     }
 
+    Gdiplus::GdiplusShutdown(gpToken);
     return (int) msg.wParam;
 }
 
@@ -142,6 +146,8 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
+
+   Gdiplus::GdiplusStartup(&gpToken, &gpsi, NULL);
 
    app.Init(hWnd, 1600, 900); //애플리케이션 초기화
 

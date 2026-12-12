@@ -13,7 +13,9 @@ namespace MK
 
 	void GameObject::Init()
 	{
-
+		//Transform, SpriteRenderer 초기화.
+		GetTransform().Init(); // Transform 초기화
+		GetSpriteRenderer().SetGameObject(this); // SpriteRenderer에 GameObject 설정
 	}
 
 	void GameObject::Update()
@@ -28,7 +30,7 @@ namespace MK
 
 	void GameObject::Render(HDC hdc)
 	{
-		
+		m_spriteRenderer.Render(hdc);
 	}
 
 }

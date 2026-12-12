@@ -12,7 +12,7 @@ namespace MK
 		SpriteRenderer();
 		SpriteRenderer(GameObject* gameObject);
 		~SpriteRenderer();
-		void SpriteRender(HDC hdc);
+		void Render(HDC hdc);
 
 		HPEN& GetHPen() { return m_hPen; }
 		HPEN& GetOldPen() { return m_oldPen; }
@@ -25,10 +25,13 @@ namespace MK
 		void SetOldPen(HPEN oldPen) { m_oldPen = oldPen; }
 		void SetHBrush(HBRUSH hBrush) { m_hBrush = hBrush; }
 		void SetOldBrush(HBRUSH oldBrush) { m_oldBrush = oldBrush; }
+
+		void ImageLoad(const std::wstring& path);
 		
 		GameObject& GetGameObject() { return *m_gameObject; }
 	private:
 		GameObject* m_gameObject;
+		Gdiplus::Image* m_Image;
 		HBRUSH m_hBrush;
 		HBRUSH m_oldBrush;
 		HPEN m_hPen;
