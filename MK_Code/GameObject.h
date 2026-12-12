@@ -4,6 +4,7 @@
 #include "CommonInclude.h"
 #include "Entity.h"
 #include "Transform.h"
+#include "SpriteRenderer.h"
 
 namespace MK
 {
@@ -18,9 +19,10 @@ namespace MK
 		virtual void Render(HDC hdc) override;
 
 		Transform& GetTransform() { return m_transform; }
+		SpriteRenderer& GetSpriteRenderer() { return m_spriteRenderer; }
 
 	private:
-
+		SpriteRenderer m_spriteRenderer;
 		Transform m_transform;
 	};
 }

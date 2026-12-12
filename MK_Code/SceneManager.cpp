@@ -13,8 +13,17 @@ namespace MK
 		LoadScene();
 
 		//활성화 Scene 초기화.
-		activeScene = mScenes[L"PlayScene"];
-		activeScene->Init();
+		auto iter = mScenes.find(L"PlayScene");
+		if (iter == mScenes.end())
+		{
+			MessageBox(nullptr, L"Init 단계에서 활성화된 창이 없습니다.", L"Scene 이름 오류", MB_OK);
+			return;
+		}
+		else
+		{
+			activeScene = mScenes[L"PlayScene"];
+			activeScene->Init();
+		}
 	}
 
 	void SceneManager::Update()

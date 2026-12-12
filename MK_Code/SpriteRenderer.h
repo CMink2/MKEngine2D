@@ -1,9 +1,11 @@
 #pragma once
 #include "CommonInclude.h"
-#include "GameObject.h"
+//순환 참조로 인해 전방 선언한 케이스입니다.
 
 namespace MK
 {
+	class GameObject;
+
 	class SpriteRenderer
 	{
 	public:
@@ -12,7 +14,6 @@ namespace MK
 		~SpriteRenderer();
 		void SpriteRender(HDC hdc);
 
-		HDC& GetHdc() { return m_hdc; }
 		HPEN& GetHPen() { return m_hPen; }
 		HPEN& GetOldPen() { return m_oldPen; }
 		HBRUSH& GetHBrush() { return m_hBrush; }
@@ -20,7 +21,6 @@ namespace MK
 
 
 		void SetGameObject(GameObject* gameObject) { m_gameObject = gameObject; }
-		void SetHdc(HDC hdc) { m_hdc = hdc; }
 		void SetHPen(HPEN hPen) { m_hPen = hPen; }
 		void SetOldPen(HPEN oldPen) { m_oldPen = oldPen; }
 		void SetHBrush(HBRUSH hBrush) { m_hBrush = hBrush; }
@@ -29,7 +29,6 @@ namespace MK
 		GameObject& GetGameObject() { return *m_gameObject; }
 	private:
 		GameObject* m_gameObject;
-		HDC m_hdc;
 		HBRUSH m_hBrush;
 		HBRUSH m_oldBrush;
 		HPEN m_hPen;
