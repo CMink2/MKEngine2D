@@ -37,6 +37,9 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)SpriteRenderer.cpp">
       <Filter>GameObjects\Component</Filter>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)Component.cpp">
+      <Filter>GameObjects\Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)PlayScene.h">
@@ -79,6 +82,9 @@
       <Filter>GameObjects\Component</Filter>
     </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)SpriteRenderer.h">
+      <Filter>GameObjects\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Component.h">
       <Filter>GameObjects\Component</Filter>
     </ClInclude>
   </ItemGroup>

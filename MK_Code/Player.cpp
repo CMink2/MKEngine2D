@@ -11,32 +11,31 @@ void MK::Player::Init()
 }
 
 void MK::Player::Update()
+{	
+	//GameObject Update 이후 작업.
+	GameObject::Update();
+	Move();
+}
+
+void MK::Player::Move()
 {
 	// 업데이트 코드 작성
 	if (MKInput::GetKey(KeyCode::Left))
 	{
-		GetTransform().SetPosition(GetTransform().GetPosition().GetX() - m_speed * MK::MKTime::GetDeltaTime(), GetTransform().GetPosition().GetY());
+		GetComponent<Transform>()->SetPosition(GetComponent<Transform>()->GetPosition().GetX() - m_speed * MK::MKTime::GetDeltaTime(), GetComponent<Transform>()->GetPosition().GetY());
 	}
 	if (MKInput::GetKey(KeyCode::Right))
 	{
-		GetTransform().SetPosition(GetTransform().GetPosition().GetX() + m_speed * MK::MKTime::GetDeltaTime(), GetTransform().GetPosition().GetY());
+		GetComponent<Transform>()->SetPosition(GetComponent<Transform>()->GetPosition().GetX() + m_speed * MK::MKTime::GetDeltaTime(), GetComponent<Transform>()->GetPosition().GetY());
 	}
 	if (MKInput::GetKey(KeyCode::Up))
 	{
-		GetTransform().SetPosition(GetTransform().GetPosition().GetX(), GetTransform().GetPosition().GetY() - m_speed * MK::MKTime::GetDeltaTime());
+		GetComponent<Transform>()->SetPosition(GetComponent<Transform>()->GetPosition().GetX(), GetComponent<Transform>()->GetPosition().GetY() - m_speed * MK::MKTime::GetDeltaTime());
 	}
 	if (MKInput::GetKey(KeyCode::Down))
 	{
-		GetTransform().SetPosition(GetTransform().GetPosition().GetX(), GetTransform().GetPosition().GetY() + m_speed * MK::MKTime::GetDeltaTime());
+		GetComponent<Transform>()->SetPosition(GetComponent<Transform>()->GetPosition().GetX(), GetComponent<Transform>()->GetPosition().GetY() + m_speed * MK::MKTime::GetDeltaTime());
 	}
 }
 
-void MK::Player::LateUpdate()
-{
 
-}
-
-void MK::Player::Render(HDC hdc)
-{
-
-}

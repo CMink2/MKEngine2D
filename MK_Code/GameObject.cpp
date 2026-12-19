@@ -4,33 +4,54 @@ namespace MK
 	GameObject::GameObject()
 	{
 		//생성자 코드 작성
+		//Transform, SpriteRenderer 초기화.
+		AddComponent<SpriteRenderer>();
+		AddComponent<Transform>();
 	}
 
 	GameObject::~GameObject()
 	{
 		//소멸자 코드 작성
+
+		for (Component* comp : m_components)
+		{
+			delete comp;
+		}
 	}
 
 	void GameObject::Init()
 	{
-		//Transform, SpriteRenderer 초기화.
-		GetTransform().Init(); // Transform 초기화
-		GetSpriteRenderer().SetGameObject(this); // SpriteRenderer에 GameObject 설정
+		for (Component* comp : m_components)
+		{
+			comp->Init();
+		}
 	}
 
 	void GameObject::Update()
 	{
-
+		for (Component* comp : m_components)
+		{
+			comp->Update();
+		}
 	}
 
 	void GameObject::LateUpdate()
 	{
 		// 후처리 업데이트 코드 작성
+		for (Component* comp : m_components)
+		{
+			comp->LateUpdate();
+		}
 	}
 
 	void GameObject::Render(HDC hdc)
 	{
-		m_spriteRenderer.Render(hdc);
+		// 후처리 업데이트 코드 작성
+		for (Component* comp : m_components)
+		{
+			comp->Render(hdc);
+		}
 	}
 
 }
+

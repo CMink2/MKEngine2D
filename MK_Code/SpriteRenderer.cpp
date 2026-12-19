@@ -5,7 +5,7 @@
 
 MK::SpriteRenderer::SpriteRenderer()
 {
-	m_gameObject = nullptr;
+	SetGameObject(nullptr);
 	m_hBrush = nullptr;
 	m_oldBrush = nullptr;
 	m_hPen = nullptr;
@@ -14,7 +14,7 @@ MK::SpriteRenderer::SpriteRenderer()
 }
 MK::SpriteRenderer::SpriteRenderer(GameObject* gameObject)
 {
-	m_gameObject = gameObject;
+	SetGameObject(gameObject);
 	m_hBrush = nullptr;
 	m_oldBrush = nullptr;
 	m_hPen = nullptr;
@@ -28,8 +28,8 @@ MK::SpriteRenderer::~SpriteRenderer()
 
 void MK::SpriteRenderer::Render(HDC hdc)
 {
-	Transform tr = GetGameObject().GetTransform();
-	Vector pos = tr.GetPosition();
+	Transform* tr = GetGameObject().GetComponent<Transform>();
+	Vector pos = tr->GetPosition();
 
 	//이미지가 있는지 확인한다.
 	if (m_Image != nullptr)
@@ -46,8 +46,8 @@ void MK::SpriteRenderer::Render(HDC hdc)
 		m_oldPen = (HPEN)SelectObject(hdc, m_hPen); //펜 선택 (이거 반환값이 있다. 이전 펜을 반환한다.)
 		
 		//GameObject 그리기.
-		Rectangle(hdc, pos.GetX() - m_gameObject->GetWidth() / (float)2.f, pos.GetY() - m_gameObject->GetHeight() / (float)2.f,
-			pos.GetX() + m_gameObject->GetWidth() / (float)2.f, pos.GetY() + m_gameObject->GetHeight() / (float)2.f);
+		Rectangle(hdc, pos.GetX() - GetGameObject().GetWidth() / (float)2.f, pos.GetY() - GetGameObject().GetHeight() / (float)2.f,
+			pos.GetX() + GetGameObject().GetWidth() / (float)2.f, pos.GetY() + GetGameObject().GetHeight() / (float)2.f);
 
 		SelectObject(hdc, m_oldBrush); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
 		SelectObject(hdc, m_oldPen); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
