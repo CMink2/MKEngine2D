@@ -8,6 +8,8 @@ void MK::Player::Init()
 	SetHeight(100);
 
 	SetSpeed(200.0f); // 플레이어 속도 설정
+
+	SetName(L"Player");
 }
 
 void MK::Player::Update()

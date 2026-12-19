@@ -12,18 +12,15 @@ namespace MK
 		//Scene 꼭 여기서 불러와야됨.
 		LoadScene();
 
+		for (auto& pair : mScenes)
+		{
+			// pair.first  : 키   (std::wstring, 씬 이름)
+			// pair.second : 값   (Scene*)
+			pair.second->Init();
+		}
+
 		//활성화 Scene 초기화.
-		auto iter = mScenes.find(L"PlayScene");
-		if (iter == mScenes.end())
-		{
-			MessageBox(nullptr, L"Init 단계에서 활성화된 창이 없습니다.", L"Scene 이름 오류", MB_OK);
-			return;
-		}
-		else
-		{
-			activeScene = mScenes[L"PlayScene"];
-			activeScene->Init();
-		}
+		ChangeScene(L"TitleScene");
 	}
 
 	void SceneManager::Update()
@@ -57,5 +54,23 @@ namespace MK
 		}
 
 		activeScene->Render(hdc);
+	}
+	void SceneManager::ChangeScene(const std::wstring& name)
+	{
+		auto iter = mScenes.find(name);
+		if (iter == mScenes.end())
+		{
+			MessageBox(nullptr, L"선택된 창이 없습니다.", L"Scene 이름 오류", MB_OK);
+			return;
+		}
+		else
+		{
+			if (activeScene != nullptr)
+			{
+				activeScene->OnExit();
+			}
+			activeScene = mScenes[name];
+			activeScene->OnEnter();
+		}
 	}
 }

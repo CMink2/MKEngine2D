@@ -2,6 +2,7 @@
 #include "CommonInclude.h"
 #include "GameObject.h"
 #include "Entity.h"
+#include "Layer.h"
 
 namespace MK 
 {
@@ -15,14 +16,13 @@ namespace MK
 		virtual void LateUpdate();
 		virtual void Render(HDC hdc);
 
-		void AddGameObject(GameObject*obj);
+		virtual void OnEnter();
+		virtual void OnExit();
 
-		// 게임 오브젝트를 인덱스로 가져오는 함수
-		const std::vector<GameObject*>& GetGameObject() { return m_gameObjects; }
-		// 게임 오브젝트의 개수를 반환하는 함수
-		int GetGameObjectCount() { return static_cast<int>(m_gameObjects.size()); }
+		void AddGameObject(GameObject* obj, LayerType layerType);
 	private:
-		std::vector<GameObject*> m_gameObjects;
+		//std::vector<GameObject*> m_gameObjects;
+		std::vector<Layer*> m_layers;
 	};
 }
 
