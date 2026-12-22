@@ -97,9 +97,10 @@ namespace MK
 	{	
 		//BackBuffer에 그려주기.
 		ClearBackBuffer();
-		MKTime::Render(m_backBufferDC); //deltaTime 업데이트
 		//SceneManager 업데이트.
 		SceneManager::Render(m_backBufferDC);
+		//deltaTime 업데이트
+		MKTime::Render(m_backBufferDC); //deltaTime 업데이트
 
 		CopyRenderTarget();
 	}
