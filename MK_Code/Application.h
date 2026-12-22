@@ -12,6 +12,7 @@ namespace MK
 
 		void Init(HWND hwnd, int width, int height);
 		void Run();				//게임 루프 동안 동작할 함수.
+		void Release();			//게임 루프가 끝난 뒤 정리할 함수. GdiplusShutdown 전에 호출.
 
 		void Update();			//프레임마다 동작할 함수.
 		void LateUpdate();		//프레임마다 동작할 함수. Update 이후에 동작.

@@ -77,6 +77,11 @@ namespace MK
 		LateUpdate();
 		Render();
 	}
+	void Application::Release()
+	{
+		//SceneManager 해제.
+		SceneManager::Release();
+	}
 	void Application::Update()
 	{
 		// 업데이트 코드 작성

@@ -90,6 +90,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
         }
     }
 
+    //GDI+ 이미지를 들고 있는 Scene들을 GDI+ 종료 전에 먼저 해제한다.
+    app.Release();
+
     Gdiplus::GdiplusShutdown(gpToken);
     return (int) msg.wParam;
 }
