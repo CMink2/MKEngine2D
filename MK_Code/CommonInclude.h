@@ -1,6 +1,7 @@
 ﻿//공용으로 사용되는 Include들 정리한 헤더파일.
 #pragma once
 #include <Windows.h>
+#include <memory> // std::unique_ptr 추가
 #include <vector>
 #include <string> // std::wstring, std::to_wstring 추가
 

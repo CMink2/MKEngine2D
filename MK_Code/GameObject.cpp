@@ -2,6 +2,9 @@
 namespace MK
 {
 	GameObject::GameObject()
+		:
+		m_width(0.0f),
+		m_height(0.0f)
 	{
 		//생성자 코드 작성
 		//Transform, SpriteRenderer 초기화.

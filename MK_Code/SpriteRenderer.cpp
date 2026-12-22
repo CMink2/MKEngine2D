@@ -10,7 +10,6 @@ MK::SpriteRenderer::SpriteRenderer()
 	m_oldBrush = nullptr;
 	m_hPen = nullptr;
 	m_oldPen = nullptr;
-	m_Image = nullptr;
 }
 MK::SpriteRenderer::SpriteRenderer(GameObject* gameObject)
 {
@@ -19,7 +18,6 @@ MK::SpriteRenderer::SpriteRenderer(GameObject* gameObject)
 	m_oldBrush = nullptr;
 	m_hPen = nullptr;
 	m_oldPen = nullptr;
-	m_Image = nullptr;
 }
 
 MK::SpriteRenderer::~SpriteRenderer()
@@ -35,7 +33,7 @@ void MK::SpriteRenderer::Render(HDC hdc)
 	if (m_Image != nullptr)
 	{
 		Gdiplus::Graphics graphcis(hdc);
-		graphcis.DrawImage(m_Image, Gdiplus::Rect(pos.GetX(), pos.GetY(), m_Image->GetWidth(), m_Image->GetHeight()));
+		graphcis.DrawImage(m_Image.get(), Gdiplus::Rect(pos.GetX(), pos.GetY(), m_Image->GetWidth(), m_Image->GetHeight()));
 	}
 	else
 	{
@@ -56,9 +54,19 @@ void MK::SpriteRenderer::Render(HDC hdc)
 	}
 }
 
-void MK::SpriteRenderer::ImageLoad(const std::wstring& path)
+bool MK::SpriteRenderer::ImageLoad(const std::wstring& path)
 {
-	m_Image = Gdiplus::Image::FromFile(path.c_str());
+	std::unique_ptr<Gdiplus::Image> image(Gdiplus::Image::FromFile(path.c_str()));
+
+	//FromFile은 실패해도 nullptr이 아닐 수 있어서 상태까지 확인해야 한다.
+	if (image == nullptr || image->GetLastStatus() != Gdiplus::Ok)
+	{
+		MessageBox(nullptr, (L"이미지를 불러오지 못했습니다.\n" + path).c_str(), L"이미지 로드 오류", MB_OK);
+		return false;
+	}
+
+	m_Image = std::move(image);
+	return true;
 }
 
 
