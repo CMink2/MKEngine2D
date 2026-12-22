@@ -1,17 +1,17 @@
-#include "GameObject.h"
+ï»¿#include "GameObject.h"
 namespace MK
 {
 	GameObject::GameObject()
 	{
-		//»ı¼ºÀÚ ÄÚµå ÀÛ¼º
-		//Transform, SpriteRenderer ÃÊ±âÈ­.
+		//ìƒì„±ì ì½”ë“œ ì‘ì„±
+		//Transform, SpriteRenderer ì´ˆê¸°í™”.
 		AddComponent<SpriteRenderer>();
 		AddComponent<Transform>();
 	}
 
 	GameObject::~GameObject()
 	{
-		//¼Ò¸êÀÚ ÄÚµå ÀÛ¼º
+		//ì†Œë©¸ì ì½”ë“œ ì‘ì„±
 
 		for (Component* comp : m_components)
 		{
@@ -37,7 +37,7 @@ namespace MK
 
 	void GameObject::LateUpdate()
 	{
-		// ÈÄÃ³¸® ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
+		// í›„ì²˜ë¦¬ ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
 		for (Component* comp : m_components)
 		{
 			comp->LateUpdate();
@@ -46,7 +46,7 @@ namespace MK
 
 	void GameObject::Render(HDC hdc)
 	{
-		// ÈÄÃ³¸® ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
+		// í›„ì²˜ë¦¬ ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
 		for (Component* comp : m_components)
 		{
 			comp->Render(hdc);

@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 #include "CommonInclude.h"
 #include "Entity.h"
 
 namespace MK 
 {
-	//Àü¹æ ¼±¾ðÀÓ.
+	//ì „ë°© ì„ ì–¸ìž„.
 	class GameObject;
 
 	class Component : public Entity

@@ -1,11 +1,11 @@
-#include "MKTime.h"
+ï»¿#include "MKTime.h"
 
 namespace MK
 {
 	float MKTime::m_deltaTime = 0.0f;
-	LARGE_INTEGER MKTime::m_lastTime = {}; //ÀÌÀü ÇÁ·¹ÀÓÀÇ ½Ã°£À» ÀúÀåÇÏ´Â Á¤Àû º¯¼ö
-	LARGE_INTEGER MKTime::m_currentTime = {}; //ÇöÀç ÇÁ·¹ÀÓÀÇ ½Ã°£À» ÀúÀåÇÏ´Â Á¤Àû º¯¼ö
-	LARGE_INTEGER MKTime::m_frequency = {}; //Äõ¸® ¼º´É Ä«¿îÅÍÀÇ ÁÖÆÄ¼ö¸¦ ÀúÀåÇÏ´Â Á¤Àû º¯¼ö
+	LARGE_INTEGER MKTime::m_lastTime = {}; //ì´ì „ í”„ë ˆì„ì˜ ì‹œê°„ì„ ì €ì¥í•˜ëŠ” ì •ì  ë³€ìˆ˜
+	LARGE_INTEGER MKTime::m_currentTime = {}; //í˜„ì¬ í”„ë ˆì„ì˜ ì‹œê°„ì„ ì €ì¥í•˜ëŠ” ì •ì  ë³€ìˆ˜
+	LARGE_INTEGER MKTime::m_frequency = {}; //ì¿¼ë¦¬ ì„±ëŠ¥ ì¹´ìš´í„°ì˜ ì£¼íŒŒìˆ˜ë¥¼ ì €ì¥í•˜ëŠ” ì •ì  ë³€ìˆ˜
 
 	void MKTime::Init()
 	{
@@ -23,10 +23,10 @@ namespace MK
 
 	void MKTime::Render(HDC hdc)
 	{
-		// deltaTimeÀ» Ãâ·ÂÇÏ´Â ÄÚµå ÀÛ¼º
+		// deltaTimeì„ ì¶œë ¥í•˜ëŠ” ì½”ë“œ ì‘ì„±
 		std::wstring deltaTimeStr = L"Delta Time: " + std::to_wstring(m_deltaTime);
 
-		// Ãâ·ÂÇÒ ¹®ÀÚ¿­ÀÇ ±æÀÌ¸¦ °è»êÇÏ¿© TextOut ÇÔ¼ö¿¡ Àü´Ş
+		// ì¶œë ¥í•  ë¬¸ìì—´ì˜ ê¸¸ì´ë¥¼ ê³„ì‚°í•˜ì—¬ TextOut í•¨ìˆ˜ì— ì „ë‹¬
 		TextOut(hdc, 0, 0, deltaTimeStr.c_str(), (int)deltaTimeStr.length());
 	}
 

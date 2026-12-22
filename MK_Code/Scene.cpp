@@ -1,12 +1,12 @@
-#include "Scene.h"
+ï»¿#include "Scene.h"
 
 MK::Scene::Scene()
 	: m_layers{}
 {
-	// ·¹ÀÌ¾î °³¼ö¸¸Å­ Ä­À» ¹Ì¸® Àâ¾Æ µĞ´Ù. (End = ·¹ÀÌ¾î °³¼ö)
+	// ë ˆì´ì–´ ê°œìˆ˜ë§Œí¼ ì¹¸ì„ ë¯¸ë¦¬ ì¡ì•„ ë‘”ë‹¤. (End = ë ˆì´ì–´ ê°œìˆ˜)
 	m_layers.resize((int)LayerType::End);
 
-	// °¢ Ä­¿¡ ½ÇÁ¦ ·¹ÀÌ¾î¸¦ ¸¸µé¾î ³Ö´Â´Ù.
+	// ê° ì¹¸ì— ì‹¤ì œ ë ˆì´ì–´ë¥¼ ë§Œë“¤ì–´ ë„£ëŠ”ë‹¤.
 	for (int i = 0; i < (int)LayerType::End; i++)
 	{
 		m_layers[i] = new Layer();
@@ -67,10 +67,10 @@ void MK::Scene::AddGameObject(GameObject* obj, LayerType layerType)
 {
 	if (obj == nullptr)
 	{
-		MessageBox(nullptr, L"°ÔÀÓ ¿ÀºêÁ§Æ®°¡ nullptrÀÔ´Ï´Ù.", L"GameObject Ãß°¡ ¿À·ù", MB_OK);
+		MessageBox(nullptr, L"ê²Œì„ ì˜¤ë¸Œì íŠ¸ê°€ nullptrì…ë‹ˆë‹¤.", L"GameObject ì¶”ê°€ ì˜¤ë¥˜", MB_OK);
 		return;
 	}
 
-	//ÁöÁ¤µÈ Å¸ÀÔ¿¡ ·¹ÀÌ¾î¿¡ ¿ÀºêÁ§Æ® Ãß°¡.
+	//ì§€ì •ëœ íƒ€ì…ì— ë ˆì´ì–´ì— ì˜¤ë¸Œì íŠ¸ ì¶”ê°€.
 	m_layers[(int)layerType]->AddGameObject(obj);
 }

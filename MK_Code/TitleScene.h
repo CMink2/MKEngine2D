@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include "Scene.h"
 
 namespace MK
 {
-	//°ÔÀÓ ½ÃÀÛ È­¸é. ¹è°æÀ» º¸¿©ÁÖ°í, Å°¸¦ ´©¸£¸é PlaySceneÀ¸·Î ³Ñ¾î°£´Ù.
+	//ê²Œì„ ì‹œì‘ í™”ë©´. ë°°ê²½ì„ ë³´ì—¬ì£¼ê³ , í‚¤ë¥¼ ëˆ„ë¥´ë©´ PlaySceneìœ¼ë¡œ ë„˜ì–´ê°„ë‹¤.
 	class TitleScene : public Scene
 	{
 	public:

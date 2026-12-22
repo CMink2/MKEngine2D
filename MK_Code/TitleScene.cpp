@@ -1,11 +1,11 @@
-#include "TitleScene.h"
+ï»¿#include "TitleScene.h"
 #include "SceneManager.h"
 #include "MKInput.h"
 
 MK::TitleScene::TitleScene()
 	: m_backGround(nullptr)
 {
-	//¹è°æ ¿ÀºêÁ§Æ®. ·¹ÀÌ¾î°¡ ¼ø¼­¸¦ Á¤ÇØÁÖ´Ï Ãß°¡ ¼ø¼­´Â »ó°ü¾ø´Ù.
+	//ë°°ê²½ ì˜¤ë¸Œì íŠ¸. ë ˆì´ì–´ê°€ ìˆœì„œë¥¼ ì •í•´ì£¼ë‹ˆ ì¶”ê°€ ìˆœì„œëŠ” ìƒê´€ì—†ë‹¤.
 	m_backGround = new GameObject();
 	m_backGround->GetComponent<SpriteRenderer>()->ImageLoad(L"../MK_Code/Image/SceneImage/SceneImage_titleBackGround.png");
 	AddGameObject(m_backGround, LayerType::Background);
@@ -13,15 +13,15 @@ MK::TitleScene::TitleScene()
 
 MK::TitleScene::~TitleScene()
 {
-	//¿ÀºêÁ§Æ®´Â Layer°¡ Áö¿î´Ù. ¿©±â¼­ delete ÇÏ¸é µÎ ¹ø Áö¿ì°Ô µÈ´Ù.
+	//ì˜¤ë¸Œì íŠ¸ëŠ” Layerê°€ ì§€ìš´ë‹¤. ì—¬ê¸°ì„œ delete í•˜ë©´ ë‘ ë²ˆ ì§€ìš°ê²Œ ëœë‹¤.
 }
 
 void MK::TitleScene::Update()
 {
-	//ºÎ¸ğ(Scene)ÀÇ Update¸¦ ¸ÕÀú ºÒ·¯¼­ ·¹ÀÌ¾î, ¿ÀºêÁ§Æ®µéÀÌ ¾÷µ¥ÀÌÆ®µÇ°Ô ÇÑ´Ù.
+	//ë¶€ëª¨(Scene)ì˜ Updateë¥¼ ë¨¼ì € ë¶ˆëŸ¬ì„œ ë ˆì´ì–´, ì˜¤ë¸Œì íŠ¸ë“¤ì´ ì—…ë°ì´íŠ¸ë˜ê²Œ í•œë‹¤.
 	Scene::Update();
 
-	//N Å°¸¦ ´©¸¥ ¼ø°£ ÇÑ ¹ø¸¸ PlaySceneÀ¸·Î ±³Ã¼.
+	//N í‚¤ë¥¼ ëˆ„ë¥¸ ìˆœê°„ í•œ ë²ˆë§Œ PlaySceneìœ¼ë¡œ êµì²´.
 	if (MKInput::GetKeyDown(KeyCode::N))
 	{
 		SceneManager::ChangeScene(L"PlayScene");

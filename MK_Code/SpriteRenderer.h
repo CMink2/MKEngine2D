@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 #include "CommonInclude.h"
 #include "Component.h"
-//¼øÈ¯ ÂüÁ¶·Î ÀÎÇØ Àü¹æ ¼±¾ğÇÑ ÄÉÀÌ½ºÀÔ´Ï´Ù.
+//ìˆœí™˜ ì°¸ì¡°ë¡œ ì¸í•´ ì „ë°© ì„ ì–¸í•œ ì¼€ì´ìŠ¤ì…ë‹ˆë‹¤.
 
 namespace MK
 {

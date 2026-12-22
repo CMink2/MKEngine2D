@@ -1,27 +1,27 @@
-#include "Player.h"
+ï»¿#include "Player.h"
 
 void MK::Player::Init()
 {
 	GameObject::Init();
-	//ÇÃ·¹ÀÌ¾î Å©±â ¼³Á¤
+	//í”Œë ˆì´ì–´ í¬ê¸° ì„¤ì •
 	SetWidth(100);
 	SetHeight(100);
 
-	SetSpeed(200.0f); // ÇÃ·¹ÀÌ¾î ¼Óµµ ¼³Á¤
+	SetSpeed(200.0f); // í”Œë ˆì´ì–´ ì†ë„ ì„¤ì •
 
 	SetName(L"Player");
 }
 
 void MK::Player::Update()
 {	
-	//GameObject Update ÀÌÈÄ ÀÛ¾÷.
+	//GameObject Update ì´í›„ ì‘ì—….
 	GameObject::Update();
 	Move();
 }
 
 void MK::Player::Move()
 {
-	// ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
+	// ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
 	if (MKInput::GetKey(KeyCode::Left))
 	{
 		GetComponent<Transform>()->SetPosition(GetComponent<Transform>()->GetPosition().GetX() - m_speed * MK::MKTime::GetDeltaTime(), GetComponent<Transform>()->GetPosition().GetY());

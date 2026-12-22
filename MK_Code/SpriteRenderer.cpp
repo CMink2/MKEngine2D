@@ -1,5 +1,5 @@
-#include "SpriteRenderer.h"
-//½ÇÁ¦ °ÔÀÓ ¿ÀºêÁ§Æ® °ü·Ã ÇÔ¼ö¸¦ »ç¿ëÇØ¾ß ÇÏ´Ï Àü¹æ¼±¾ğ¸¸À¸·Î ºÎÁ·ÇØ¼­ include ÇÑ´Ù.
+ï»¿#include "SpriteRenderer.h"
+//ì‹¤ì œ ê²Œì„ ì˜¤ë¸Œì íŠ¸ ê´€ë ¨ í•¨ìˆ˜ë¥¼ ì‚¬ìš©í•´ì•¼ í•˜ë‹ˆ ì „ë°©ì„ ì–¸ë§Œìœ¼ë¡œ ë¶€ì¡±í•´ì„œ include í•œë‹¤.
 #include "GameObject.h"
 
 
@@ -31,7 +31,7 @@ void MK::SpriteRenderer::Render(HDC hdc)
 	Transform* tr = GetGameObject().GetComponent<Transform>();
 	Vector pos = tr->GetPosition();
 
-	//ÀÌ¹ÌÁö°¡ ÀÖ´ÂÁö È®ÀÎÇÑ´Ù.
+	//ì´ë¯¸ì§€ê°€ ìˆëŠ”ì§€ í™•ì¸í•œë‹¤.
 	if (m_Image != nullptr)
 	{
 		Gdiplus::Graphics graphcis(hdc);
@@ -39,20 +39,20 @@ void MK::SpriteRenderer::Render(HDC hdc)
 	}
 	else
 	{
-		m_hBrush = CreateSolidBrush(RGB(255, 0, 0)); //»¡°£»ö ºê·¯½Ã »ı¼º (¹è°æ »ö)
-		m_oldBrush = (HBRUSH)SelectObject(hdc, m_hBrush); //ºê·¯½Ã ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ºê·¯½Ã¸¦ ¹İÈ¯ÇÑ´Ù.)
+		m_hBrush = CreateSolidBrush(RGB(255, 0, 0)); //ë¹¨ê°„ìƒ‰ ë¸ŒëŸ¬ì‹œ ìƒì„± (ë°°ê²½ ìƒ‰)
+		m_oldBrush = (HBRUSH)SelectObject(hdc, m_hBrush); //ë¸ŒëŸ¬ì‹œ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ ë¸ŒëŸ¬ì‹œë¥¼ ë°˜í™˜í•œë‹¤.)
 
-		m_hPen = CreatePen(PS_SOLID, 5, RGB(0, 255, 0)); //ÃÊ·Ï»ö Ææ »ı¼º (¼± »ö)
-		m_oldPen = (HPEN)SelectObject(hdc, m_hPen); //Ææ ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ÆæÀ» ¹İÈ¯ÇÑ´Ù.)
+		m_hPen = CreatePen(PS_SOLID, 5, RGB(0, 255, 0)); //ì´ˆë¡ìƒ‰ íœ ìƒì„± (ì„  ìƒ‰)
+		m_oldPen = (HPEN)SelectObject(hdc, m_hPen); //íœ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ íœì„ ë°˜í™˜í•œë‹¤.)
 		
-		//GameObject ±×¸®±â.
+		//GameObject ê·¸ë¦¬ê¸°.
 		Rectangle(hdc, pos.GetX() - GetGameObject().GetWidth() / (float)2.f, pos.GetY() - GetGameObject().GetHeight() / (float)2.f,
 			pos.GetX() + GetGameObject().GetWidth() / (float)2.f, pos.GetY() + GetGameObject().GetHeight() / (float)2.f);
 
-		SelectObject(hdc, m_oldBrush); //ÀÌÀü ºê·¯½Ã ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ºê·¯½Ã¸¦ ¹İÈ¯ÇÑ´Ù.)
-		SelectObject(hdc, m_oldPen); //ÀÌÀü ºê·¯½Ã ¼±ÅÃ (ÀÌ°Å ¹İÈ¯°ªÀÌ ÀÖ´Ù. ÀÌÀü ºê·¯½Ã¸¦ ¹İÈ¯ÇÑ´Ù.)
-		DeleteObject(m_hBrush);		//»ç¿ëÇÑ ºê·¯½Ã »èÁ¦
-		DeleteObject(m_hPen);			//»ç¿ëÇÑ Ææ »èÁ¦
+		SelectObject(hdc, m_oldBrush); //ì´ì „ ë¸ŒëŸ¬ì‹œ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ ë¸ŒëŸ¬ì‹œë¥¼ ë°˜í™˜í•œë‹¤.)
+		SelectObject(hdc, m_oldPen); //ì´ì „ ë¸ŒëŸ¬ì‹œ ì„ íƒ (ì´ê±° ë°˜í™˜ê°’ì´ ìˆë‹¤. ì´ì „ ë¸ŒëŸ¬ì‹œë¥¼ ë°˜í™˜í•œë‹¤.)
+		DeleteObject(m_hBrush);		//ì‚¬ìš©í•œ ë¸ŒëŸ¬ì‹œ ì‚­ì œ
+		DeleteObject(m_hPen);			//ì‚¬ìš©í•œ íœ ì‚­ì œ
 	}
 }
 

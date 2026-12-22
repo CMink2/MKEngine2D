@@ -1,18 +1,18 @@
-#pragma once
+ï»¿#pragma once
 #include "CommonInclude.h"
 #include "Entity.h"
 #include "GameObject.h"
 
 namespace MK 
 {
-	// ¼±¾ğ ¼ø¼­ = ¾÷µ¥ÀÌÆ®, ±×¸®±â ¼ø¼­ (À§¿¡ ÀÖÀ»¼ö·Ï ¸ÕÀú ±×·ÁÁ®¼­ µÚ¿¡ ±ò¸°´Ù)
+	// ì„ ì–¸ ìˆœì„œ = ì—…ë°ì´íŠ¸, ê·¸ë¦¬ê¸° ìˆœì„œ (ìœ„ì— ìˆì„ìˆ˜ë¡ ë¨¼ì € ê·¸ë ¤ì ¸ì„œ ë’¤ì— ê¹”ë¦°ë‹¤)
 	enum class LayerType
 	{
 		Background,
 		Player,
 		Monster,
 		UI,
-		End,	// ·¹ÀÌ¾î °³¼ö. »õ ·¹ÀÌ¾î´Â ÀÌ À§¿¡ Ãß°¡
+		End,	// ë ˆì´ì–´ ê°œìˆ˜. ìƒˆ ë ˆì´ì–´ëŠ” ì´ ìœ„ì— ì¶”ê°€
 	};
 
 	class Layer : public Entity

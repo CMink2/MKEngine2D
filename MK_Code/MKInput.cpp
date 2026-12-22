@@ -1,8 +1,8 @@
-#include "MKInput.h"
+ï»¿#include "MKInput.h"
 namespace MK
 {
-	//ÃÊ±âÈ­ ÇØÁÖ±â.
-	std::vector<MKInput::Key> MKInput::mKeys = {}; //Å°º¸µåÀÇ ÀÔ·ÂÀ» ÀúÀåÇÒ º¤ÅÍ
+	//ì´ˆê¸°í™” í•´ì£¼ê¸°.
+	std::vector<MKInput::Key> MKInput::mKeys = {}; //í‚¤ë³´ë“œì˜ ì…ë ¥ì„ ì €ì¥í•  ë²¡í„°
 
 	int ASCII[(int)KeyCode::End] = {
 		'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P',
@@ -13,11 +13,11 @@ namespace MK
 
 	MKInput::MKInput()
 	{
-		//»ı¼ºÀÚ ÄÚµå ÀÛ¼º
+		//ìƒì„±ì ì½”ë“œ ì‘ì„±
 	}
 	MKInput::~MKInput()
 	{
-		//¼Ò¸êÀÚ ÄÚµå ÀÛ¼º
+		//ì†Œë©¸ì ì½”ë“œ ì‘ì„±
 	}
 	void MKInput::Init()
 	{
@@ -25,31 +25,31 @@ namespace MK
 	}
 	void MKInput::Update()
 	{
-		//Å°º¸µå ÀÔ·Â ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
+		//í‚¤ë³´ë“œ ì…ë ¥ ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
 		UpdateKeys();
 	}
 
 	bool MKInput::GetKeyDown(KeyCode keyCode)
 	{
-		//Å°º¸µå°¡ ´­·È´ÂÁö ¿©ºÎ¸¦ ¹İÈ¯ÇÏ´Â ÄÚµå ÀÛ¼º
+		//í‚¤ë³´ë“œê°€ ëˆŒë ¸ëŠ”ì§€ ì—¬ë¶€ë¥¼ ë°˜í™˜í•˜ëŠ” ì½”ë“œ ì‘ì„±
 		return mKeys[(int)keyCode].state == KeyState::Down;
 	}
 
 	bool MKInput::GetKeyUp(KeyCode keyCode)
 	{
-		//Å°º¸µå°¡ ¶¼¾îÁ³´ÂÁö ¿©ºÎ¸¦ ¹İÈ¯ÇÏ´Â ÄÚµå ÀÛ¼º
+		//í‚¤ë³´ë“œê°€ ë–¼ì–´ì¡ŒëŠ”ì§€ ì—¬ë¶€ë¥¼ ë°˜í™˜í•˜ëŠ” ì½”ë“œ ì‘ì„±
 		return mKeys[(int)keyCode].state == KeyState::Up;
 	}
 
 	bool MKInput::GetKey(KeyCode keyCode)
 	{
-		//Å°º¸µå°¡ ´­·ÁÀÖ´ÂÁö ¿©ºÎ¸¦ ¹İÈ¯ÇÏ´Â ÄÚµå ÀÛ¼º
+		//í‚¤ë³´ë“œê°€ ëˆŒë ¤ìˆëŠ”ì§€ ì—¬ë¶€ë¥¼ ë°˜í™˜í•˜ëŠ” ì½”ë“œ ì‘ì„±
 		return mKeys[(int)keyCode].state == KeyState::Hold || mKeys[(int)keyCode].state == KeyState::Down;
 	}
 
 	void MKInput::CreateKey()
 	{
-		//Å°º¸µå ÀÔ·ÂÀ» ÀúÀåÇÒ ±¸Á¶Ã¼¸¦ »ı¼ºÇÏ´Â ÄÚµå ÀÛ¼º
+		//í‚¤ë³´ë“œ ì…ë ¥ì„ ì €ì¥í•  êµ¬ì¡°ì²´ë¥¼ ìƒì„±í•˜ëŠ” ì½”ë“œ ì‘ì„±
 		mKeys.resize((int)KeyCode::End);
 		for (int i = 0; i < (int)KeyCode::End; i++)
 		{
@@ -61,14 +61,14 @@ namespace MK
 		}
 	}
 
-	//Å°º¸µå ´­·È´ÂÁö ¿©ºÎ¸¦ ÆÇ´ÜÇÏ´Â ÇÔ¼ö.
+	//í‚¤ë³´ë“œ ëˆŒë ¸ëŠ”ì§€ ì—¬ë¶€ë¥¼ íŒë‹¨í•˜ëŠ” í•¨ìˆ˜.
 	bool MKInput::IsKeyDown(KeyCode& keyCode)
 	{
-		//Å°º¸µå°¡ ´­·È´ÂÁö ¿©ºÎ¸¦ ¹İÈ¯ÇÏ´Â ÄÚµå ÀÛ¼º
+		//í‚¤ë³´ë“œê°€ ëˆŒë ¸ëŠ”ì§€ ì—¬ë¶€ë¥¼ ë°˜í™˜í•˜ëŠ” ì½”ë“œ ì‘ì„±
 		return GetAsyncKeyState(ASCII[(int)keyCode]) & 0x8000;
 	}
 
-	//KeyDown ÆÇ´ÜÇÔ¼ö
+	//KeyDown íŒë‹¨í•¨ìˆ˜
 	void MKInput::UpdateKeyDown(KeyCode& keyCode)
 	{
 		if(mKeys[(int)keyCode].isPressed)
@@ -83,7 +83,7 @@ namespace MK
 		mKeys[(int)keyCode].isPressed = true;
 	}
 
-	//KeyUp ÆÇ´ÜÇÔ¼ö
+	//KeyUp íŒë‹¨í•¨ìˆ˜
 	void MKInput::UpdateKeyUp(KeyCode& keyCode)
 	{
 		if (mKeys[(int)keyCode].isPressed)
@@ -97,7 +97,7 @@ namespace MK
 		mKeys[(int)keyCode].isPressed = false;
 	}
 
-	//Å°º¸µå »óÅÂ¸¦ ¾÷µ¥ÀÌÆ®ÇÏ´Â ÇÔ¼ö.
+	//í‚¤ë³´ë“œ ìƒíƒœë¥¼ ì—…ë°ì´íŠ¸í•˜ëŠ” í•¨ìˆ˜.
 	void MKInput::UpdateKeyState(KeyCode& keyCode)
 	{
 		if (IsKeyDown(keyCode))
@@ -110,7 +110,7 @@ namespace MK
 		}
 	}
 
-	//¸ğµç Å°º¸µå »óÅÂ¸¦ ¾÷µ¥ÀÌÆ®ÇÏ´Â ÇÔ¼ö.
+	//ëª¨ë“  í‚¤ë³´ë“œ ìƒíƒœë¥¼ ì—…ë°ì´íŠ¸í•˜ëŠ” í•¨ìˆ˜.
 	void MKInput::UpdateKeys()
 	{
 		for (int i = 0; i < mKeys.size(); i++)

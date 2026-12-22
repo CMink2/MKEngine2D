@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "MKInput.h"
 #include "MKTime.h"
 #include "CommonInclude.h"
@@ -18,7 +18,7 @@ namespace MK
 		virtual void LateUpdate() override;
 		virtual void Render(HDC hdc) override;
 
-        // ±âÁ¸ AddComponent ÇÔ¼ö ¼±¾ğÀ» ¾Æ·¡¿Í °°ÀÌ ¼öÁ¤
+        // ê¸°ì¡´ AddComponent í•¨ìˆ˜ ì„ ì–¸ì„ ì•„ë˜ì™€ ê°™ì´ ìˆ˜ì •
         template <typename T>
         T* AddComponent()
         {
@@ -34,15 +34,15 @@ namespace MK
 		{
 			for (Component* comp : m_components)
 			{
-				// ½ÇÁ¦ Å¸ÀÔÀÌ TÀÎÁö È®ÀÎ. ¸ÂÀ¸¸é T*, ¾Æ´Ï¸é nullptrÀÌ ³ª¿Â´Ù.
+				// ì‹¤ì œ íƒ€ì…ì´ Tì¸ì§€ í™•ì¸. ë§ìœ¼ë©´ T*, ì•„ë‹ˆë©´ nullptrì´ ë‚˜ì˜¨ë‹¤.
 				T* result = dynamic_cast<T*>(comp);
-				// Ã£¾ÒÀ¸¸é ¹Ù·Î µ¹·ÁÁØ´Ù.
+				// ì°¾ì•˜ìœ¼ë©´ ë°”ë¡œ ëŒë ¤ì¤€ë‹¤.
 				if (result != nullptr)
 				{
 					return result;
 				}
 			}
-			// ³¡±îÁö ¸ø Ã£¾ÒÀ¸¸é nullptr.
+			// ëê¹Œì§€ ëª» ì°¾ì•˜ìœ¼ë©´ nullptr.
 			return nullptr;
 		}
 
@@ -53,7 +53,7 @@ namespace MK
 		float GetHeight() { return m_height; }
 
 	private:
-		//ÄÄÆ÷³ÍÆ®¸¦ Vector·Î °ü¸®.
+		//ì»´í¬ë„ŒíŠ¸ë¥¼ Vectorë¡œ ê´€ë¦¬.
 		std::vector<Component*> m_components;
 
 		float m_width;

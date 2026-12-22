@@ -1,4 +1,4 @@
-#include "Application.h"
+ï»¿#include "Application.h"
 #include "MKInput.h"
 #include "MKTime.h"
 #include "SceneManager.h"
@@ -14,23 +14,23 @@ namespace MK
 		m_windowHeight(0),
 		oldBitMap(nullptr)
 	{
-		//»ı¼ºÀÚ ÄÚµå ÀÛ¼º
+		//ìƒì„±ì ì½”ë“œ ì‘ì„±
 	}
 	Application::~Application()
 	{
-		//¼Ò¸êÀÚ ÄÚµå ÀÛ¼º
-		//¹é¹öÆÛ ¿ø·¡ Á¾ÀÌ·Î µ¹¸®±â.
+		//ì†Œë©¸ì ì½”ë“œ ì‘ì„±
+		//ë°±ë²„í¼ ì›ë˜ ì¢…ì´ë¡œ ëŒë¦¬ê¸°.
 		DeleteObject(SelectObject(m_backBufferDC, oldBitMap));
-		//¸¸µç DC Á¦°Å.
+		//ë§Œë“  DC ì œê±°.
 		DeleteDC(m_backBufferDC);
 
-		//ºô¸° DC µ¹·ÁÁÖ±â
+		//ë¹Œë¦° DC ëŒë ¤ì£¼ê¸°
 		ReleaseDC(m_hwnd, m_hdc);
 	}
 
 	void Application::Init(HWND hwnd, int width, int height)
 	{
-		// ÃÊ±âÈ­ ÄÚµå ÀÛ¼º
+		// ì´ˆê¸°í™” ì½”ë“œ ì‘ì„±
 		m_hwnd = hwnd;
 		m_hdc = GetDC(hwnd);
 
@@ -44,63 +44,63 @@ namespace MK
 		SetWindowPos(m_hwnd, nullptr, 0, 0, clientRect.right-clientRect.left, clientRect.bottom - clientRect.top, 0);
 		ShowWindow(m_hwnd, true);
 
-		//¹é¹öÆÛ ¸¸µé±â
+		//ë°±ë²„í¼ ë§Œë“¤ê¸°
 		m_backBufferBitmap = CreateCompatibleBitmap(m_hdc, m_windowWidth, m_windowHeight);
 		m_backBufferDC = CreateCompatibleDC(m_hdc);
 
-		//µé°í ÀÖ´ø Á¾ÀÌ¸¦ Å« Á¾ÀÌ·Î ¹Ù²ãµç´Ù.
+		//ë“¤ê³  ìˆë˜ ì¢…ì´ë¥¼ í° ì¢…ì´ë¡œ ë°”ê¿”ë“ ë‹¤.
 		oldBitMap = (HBITMAP)SelectObject(m_backBufferDC, m_backBufferBitmap);
 
-		MKTime::Init(); //deltaTime ÃÊ±âÈ­
-		MKInput::Init(); //Å°º¸µå ÀÔ·Â ÃÊ±âÈ­
+		MKTime::Init(); //deltaTime ì´ˆê¸°í™”
+		MKInput::Init(); //í‚¤ë³´ë“œ ì…ë ¥ ì´ˆê¸°í™”
 
-		//SceneManager ÃÊ±âÈ­.
+		//SceneManager ì´ˆê¸°í™”.
 		SceneManager::Init();
 	}
 
 	void Application::ClearBackBuffer()
 	{
-		//¹è°æ »öÀ¸·Î ÃÊ±âÈ­
+		//ë°°ê²½ ìƒ‰ìœ¼ë¡œ ì´ˆê¸°í™”
 		Rectangle(m_backBufferDC, 0, 0, m_windowWidth, m_windowHeight);
 	}
 
 	void Application::CopyRenderTarget()
 	{
-		//½ÇÁ¦ È­¸éÀ¸·Î ±³Ã¼
+		//ì‹¤ì œ í™”ë©´ìœ¼ë¡œ êµì²´
 		BitBlt(m_hdc, 0, 0, m_windowWidth, m_windowHeight, m_backBufferDC, 0, 0, SRCCOPY);
 	}
 
 	void Application::Run()
 	{
-		//µ¿ÀÛ ÄÚµå ÀÛ¼º.
+		//ë™ì‘ ì½”ë“œ ì‘ì„±.
 		Update();
 		LateUpdate();
 		Render();
 	}
 	void Application::Update()
 	{
-		// ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
-		//Å°º¸µå ÀÔ·Â ¾÷µ¥ÀÌÆ®
+		// ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
+		//í‚¤ë³´ë“œ ì…ë ¥ ì—…ë°ì´íŠ¸
 		MKInput::Update();
-		//SceneManager ¾÷µ¥ÀÌÆ®.
+		//SceneManager ì—…ë°ì´íŠ¸.
 		SceneManager::Update();
 
-		MKTime::Update(); //deltaTime ¾÷µ¥ÀÌÆ®
+		MKTime::Update(); //deltaTime ì—…ë°ì´íŠ¸
 	}
 	void Application::LateUpdate()
 	{
-		// ÈÄÃ³¸® ¾÷µ¥ÀÌÆ® ÄÚµå ÀÛ¼º
-		//SceneManager ¾÷µ¥ÀÌÆ®.
+		// í›„ì²˜ë¦¬ ì—…ë°ì´íŠ¸ ì½”ë“œ ì‘ì„±
+		//SceneManager ì—…ë°ì´íŠ¸.
 		SceneManager::LateUpdate();
 	}
 	void Application::Render()
 	{	
-		//BackBuffer¿¡ ±×·ÁÁÖ±â.
+		//BackBufferì— ê·¸ë ¤ì£¼ê¸°.
 		ClearBackBuffer();
-		//SceneManager ¾÷µ¥ÀÌÆ®.
+		//SceneManager ì—…ë°ì´íŠ¸.
 		SceneManager::Render(m_backBufferDC);
-		//deltaTime ¾÷µ¥ÀÌÆ®
-		MKTime::Render(m_backBufferDC); //deltaTime ¾÷µ¥ÀÌÆ®
+		//deltaTime ì—…ë°ì´íŠ¸
+		MKTime::Render(m_backBufferDC); //deltaTime ì—…ë°ì´íŠ¸
 
 		CopyRenderTarget();
 	}

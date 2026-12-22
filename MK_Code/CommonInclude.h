@@ -1,10 +1,10 @@
-//°ø¿ëÀ¸·Î »ç¿ëµÇ´Â Includeµé Á¤¸®ÇÑ Çì´õÆÄÀÏ.
+ï»¿//ê³µìš©ìœ¼ë¡œ ì‚¬ìš©ë˜ëŠ” Includeë“¤ ì •ë¦¬í•œ í—¤ë”íŒŒì¼.
 #pragma once
 #include <Windows.h>
 #include <vector>
-#include <string> // std::wstring, std::to_wstring Ãß°¡
+#include <string> // std::wstring, std::to_wstring ì¶”ê°€
 
-// png ±×¸®±â Ãß°¡.
+// png ê·¸ë¦¬ê¸° ì¶”ê°€.
 #include <gdiplus.h>
-//¶óÀÌºê·¯¸® Ãß°¡
+//ë¼ì´ë¸ŒëŸ¬ë¦¬ ì¶”ê°€
 #pragma comment(lib, "gdiplus.lib")

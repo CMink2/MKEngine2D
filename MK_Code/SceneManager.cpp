@@ -1,25 +1,25 @@
-#include "SceneManager.h"
+ï»¿#include "SceneManager.h"
 #include "SceneLoader.h"
 
 namespace MK 
 {
-	//ÃÊ±âÈ­ ÇØÁÖ±â.
+	//ì´ˆê¸°í™” í•´ì£¼ê¸°.
 	std::map<std::wstring, Scene*> SceneManager::mScenes = {};
 	Scene* SceneManager::activeScene = nullptr;
 
 	void SceneManager::Init()
 	{		
-		//Scene ²À ¿©±â¼­ ºÒ·¯¿Í¾ßµÊ.
+		//Scene ê¼­ ì—¬ê¸°ì„œ ë¶ˆëŸ¬ì™€ì•¼ë¨.
 		LoadScene();
 
 		for (auto& pair : mScenes)
 		{
-			// pair.first  : Å°   (std::wstring, ¾À ÀÌ¸§)
-			// pair.second : °ª   (Scene*)
+			// pair.first  : í‚¤   (std::wstring, ì”¬ ì´ë¦„)
+			// pair.second : ê°’   (Scene*)
 			pair.second->Init();
 		}
 
-		//È°¼ºÈ­ Scene ÃÊ±âÈ­.
+		//í™œì„±í™” Scene ì´ˆê¸°í™”.
 		ChangeScene(L"TitleScene");
 	}
 
@@ -27,7 +27,7 @@ namespace MK
 	{
 		if (activeScene == nullptr)
 		{
-			MessageBox(nullptr, L"È°¼ºÈ­ µÈ Ã¢ÀÌ ¾ø½À´Ï´Ù.", L"SceneManager ¿À·ù", MB_OK);
+			MessageBox(nullptr, L"í™œì„±í™” ëœ ì°½ì´ ì—†ìŠµë‹ˆë‹¤.", L"SceneManager ì˜¤ë¥˜", MB_OK);
 			return;
 		}
 
@@ -38,7 +38,7 @@ namespace MK
 	{
 		if (activeScene == nullptr)
 		{
-			MessageBox(nullptr, L"È°¼ºÈ­ µÈ Ã¢ÀÌ ¾ø½À´Ï´Ù.", L"SceneManager ¿À·ù", MB_OK);
+			MessageBox(nullptr, L"í™œì„±í™” ëœ ì°½ì´ ì—†ìŠµë‹ˆë‹¤.", L"SceneManager ì˜¤ë¥˜", MB_OK);
 			return;
 		}
 
@@ -49,7 +49,7 @@ namespace MK
 	{
 		if (activeScene == nullptr)
 		{
-			MessageBox(nullptr, L"È°¼ºÈ­ µÈ Ã¢ÀÌ ¾ø½À´Ï´Ù.", L"SceneManager ¿À·ù", MB_OK);
+			MessageBox(nullptr, L"í™œì„±í™” ëœ ì°½ì´ ì—†ìŠµë‹ˆë‹¤.", L"SceneManager ì˜¤ë¥˜", MB_OK);
 			return;
 		}
 
@@ -60,7 +60,7 @@ namespace MK
 		auto iter = mScenes.find(name);
 		if (iter == mScenes.end())
 		{
-			MessageBox(nullptr, L"¼±ÅÃµÈ Ã¢ÀÌ ¾ø½À´Ï´Ù.", L"Scene ÀÌ¸§ ¿À·ù", MB_OK);
+			MessageBox(nullptr, L"ì„ íƒëœ ì°½ì´ ì—†ìŠµë‹ˆë‹¤.", L"Scene ì´ë¦„ ì˜¤ë¥˜", MB_OK);
 			return;
 		}
 		else
