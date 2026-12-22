@@ -25,9 +25,11 @@ namespace MK
 		void SetHBrush(HBRUSH hBrush) { m_hBrush = hBrush; }
 		void SetOldBrush(HBRUSH oldBrush) { m_oldBrush = oldBrush; }
 
-		void ImageLoad(const std::wstring& path);
+		//이미지를 불러온다. 실패하면 false를 반환하고 기존 이미지는 그대로 둔다.
+		bool ImageLoad(const std::wstring& path);
 	private:
-		Gdiplus::Image* m_Image;
+		//이미지는 SpriteRenderer가 소유한다. (소멸될 때 같이 해제)
+		std::unique_ptr<Gdiplus::Image> m_Image;
 		HBRUSH m_hBrush;
 		HBRUSH m_oldBrush;
 		HPEN m_hPen;

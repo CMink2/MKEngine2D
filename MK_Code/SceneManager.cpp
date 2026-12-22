@@ -4,7 +4,7 @@
 namespace MK 
 {
 	//초기화 해주기.
-	std::map<std::wstring, Scene*> SceneManager::mScenes = {};
+	std::map<std::wstring, std::unique_ptr<Scene>> SceneManager::mScenes = {};
 	Scene* SceneManager::activeScene = nullptr;
 
 	void SceneManager::Init()
@@ -15,7 +15,7 @@ namespace MK
 		for (auto& pair : mScenes)
 		{
 			// pair.first  : 키   (std::wstring, 씬 이름)
-			// pair.second : 값   (Scene*)
+			// pair.second : 값   (std::unique_ptr<Scene>)
 			pair.second->Init();
 		}
 
@@ -55,6 +55,19 @@ namespace MK
 
 		activeScene->Render(hdc);
 	}
+
+	void SceneManager::Release()
+	{
+		if (activeScene != nullptr)
+		{
+			activeScene->OnExit();
+			activeScene = nullptr;
+		}
+
+		//Scene -> Layer -> GameObject -> Component 순으로 같이 해제된다.
+		mScenes.clear();
+	}
+
 	void SceneManager::ChangeScene(const std::wstring& name)
 	{
 		auto iter = mScenes.find(name);
@@ -69,7 +82,7 @@ namespace MK
 			{
 				activeScene->OnExit();
 			}
-			activeScene = mScenes[name];
+			activeScene = iter->second.get();
 			activeScene->OnEnter();
 		}
 	}
