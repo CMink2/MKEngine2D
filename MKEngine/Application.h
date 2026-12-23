@@ -1,9 +1,10 @@
 ﻿#pragma once
 #include "CommonInclude.h"
-#include "GameObject.h"
 
 namespace MK
 {
+	class Renderer;
+
 	class Application
 	{
 	public:
@@ -11,30 +12,23 @@ namespace MK
 		~Application();
 
 		//엔진만 초기화한다. Scene 등록과 SceneManager::Start는 이 다음에 게임이 한다.
-		void Init(HWND hwnd, int width, int height);
+		//windowHandle은 HWND, width와 height는 게임 해상도이자 처음 창 크기.
+		bool Init(void* windowHandle, int width, int height);
 		void Run();				//게임 루프 동안 동작할 함수.
-		void Release();			//게임 루프가 끝난 뒤 정리할 함수. Scene 해제 후 GDI+까지 종료한다.
+		void Release();			//게임 루프가 끝난 뒤 정리할 함수. Scene, 텍스처, 렌더러 순으로 해제한다.
 
 		void Update();			//프레임마다 동작할 함수.
 		void LateUpdate();		//프레임마다 동작할 함수. Update 이후에 동작.
 		void Render();			//프레임마다 동작할 함수. LateUpdate 이후에 동작. (그리기 전용)
 	private :
-		HWND m_hwnd;			//윈도우 핸들.
-		HDC m_hdc;				//윈도우 DC 핸들.
+		void* m_windowHandle;	//윈도우 핸들(HWND).
+		int m_windowWidth;		//지금 창 안쪽 크기.
+		int m_windowHeight;
+		std::unique_ptr<Renderer> m_renderer;
 
-        HBITMAP m_backBufferBitmap;
-        HDC m_backBufferDC;
-        int m_windowWidth;
-        int m_windowHeight;
-
-		//BackBufferDC가 들고 있던 원래 종이.
-		HBITMAP oldBitMap;
-
-		ULONG_PTR m_gdiplusToken;	//GDI+ 시작과 종료에 쓰는 토큰.
-
-		void ClearBackBuffer();
-		void CopyRenderTarget();
+		//창 크기가 바뀌었으면 렌더러에 알린다. 그릴 수 없는 상태면 false.
+		bool UpdateWindowSize();
+		//그래픽 장치를 더 쓸 수 없을 때 알리고 게임을 끝낸다.
+		void QuitByRenderError();
 	};
 }
-
-

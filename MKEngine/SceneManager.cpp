@@ -1,4 +1,5 @@
 ﻿#include "SceneManager.h"
+#include "ErrorMessage.h"
 
 namespace MK 
 {
@@ -23,7 +24,7 @@ namespace MK
 	{
 		if (activeScene == nullptr)
 		{
-			MessageBox(nullptr, L"활성화 된 창이 없습니다.", L"SceneManager 오류", MB_OK);
+			ShowError(L"활성화 된 창이 없습니다.", L"SceneManager 오류");
 			return;
 		}
 
@@ -34,22 +35,22 @@ namespace MK
 	{
 		if (activeScene == nullptr)
 		{
-			MessageBox(nullptr, L"활성화 된 창이 없습니다.", L"SceneManager 오류", MB_OK);
+			ShowError(L"활성화 된 창이 없습니다.", L"SceneManager 오류");
 			return;
 		}
 
 		activeScene->LateUpdate();
 	}
 
-	void SceneManager::Render(HDC hdc)
+	void SceneManager::Render(Renderer& renderer)
 	{
 		if (activeScene == nullptr)
 		{
-			MessageBox(nullptr, L"활성화 된 창이 없습니다.", L"SceneManager 오류", MB_OK);
+			ShowError(L"활성화 된 창이 없습니다.", L"SceneManager 오류");
 			return;
 		}
 
-		activeScene->Render(hdc);
+		activeScene->Render(renderer);
 	}
 
 	void SceneManager::Release()
@@ -69,7 +70,7 @@ namespace MK
 		auto iter = mScenes.find(name);
 		if (iter == mScenes.end())
 		{
-			MessageBox(nullptr, L"선택된 창이 없습니다.", L"Scene 이름 오류", MB_OK);
+			ShowError(L"선택된 창이 없습니다.", L"Scene 이름 오류");
 			return;
 		}
 		else

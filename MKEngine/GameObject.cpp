@@ -47,12 +47,12 @@ namespace MK
 		}
 	}
 
-	void GameObject::Render(HDC hdc)
+	void GameObject::Render(Renderer& renderer)
 	{
 		// 후처리 업데이트 코드 작성
 		for (Component* comp : m_components)
 		{
-			comp->Render(hdc);
+			comp->Render(renderer);
 		}
 	}
 

@@ -28,11 +28,11 @@ void MK::Layer::Update()
 	}
 }
 
-void MK::Layer::Render(HDC hdc)
+void MK::Layer::Render(Renderer& renderer)
 {
 	for (GameObject* obj : m_gameObjects)
 	{
-		obj->Render(hdc);
+		obj->Render(renderer);
 	}
 }
 

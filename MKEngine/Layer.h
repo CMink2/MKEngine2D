@@ -23,7 +23,7 @@ namespace MK
 		void Init() override;
 		void Update() override;
 		void LateUpdate() override;
-		void Render(HDC hdc) override;
+		void Render(Renderer& renderer) override;
 
 		void AddGameObject(GameObject* obj);
 

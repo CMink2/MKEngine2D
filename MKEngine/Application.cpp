@@ -1,75 +1,61 @@
 ﻿#include "Application.h"
+#include "ErrorMessage.h"
 #include "MKInput.h"
 #include "MKTime.h"
+#include "Renderer.h"
 #include "SceneManager.h"
+#include "TextureManager.h"
+#include "WindowsInclude.h"
+#include <objbase.h>
+
 namespace MK
 {
 	Application::Application()
 		:
-		m_hwnd(nullptr),
-		m_hdc(nullptr),
-		m_backBufferBitmap(nullptr),
-		m_backBufferDC(nullptr),
+		m_windowHandle(nullptr),
 		m_windowWidth(0),
-		m_windowHeight(0),
-		oldBitMap(nullptr),
-		m_gdiplusToken(0)
+		m_windowHeight(0)
 	{
-		//생성자 코드 작성
-	}
-	Application::~Application()
-	{
-		//소멸자 코드 작성
-		//백버퍼 원래 종이로 돌리기.
-		DeleteObject(SelectObject(m_backBufferDC, oldBitMap));
-		//만든 DC 제거.
-		DeleteDC(m_backBufferDC);
-
-		//빌린 DC 돌려주기
-		ReleaseDC(m_hwnd, m_hdc);
 	}
 
-	void Application::Init(HWND hwnd, int width, int height)
+	Application::~Application() = default;
+
+	bool Application::Init(void* windowHandle, int width, int height)
 	{
-		// 초기화 코드 작성
-		//Scene이 이미지를 불러오기 전에 GDI+가 시작되어 있어야 한다.
-		Gdiplus::GdiplusStartupInput gdiplusInput;
-		Gdiplus::GdiplusStartup(&m_gdiplusToken, &gdiplusInput, nullptr);
+		//이미지를 읽는 WIC가 COM을 쓴다.
+		if (FAILED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED)))
+		{
+			ShowError(L"COM을 초기화하지 못했습니다.", L"엔진 초기화 오류");
+			return false;
+		}
 
-		m_hwnd = hwnd;
-		m_hdc = GetDC(hwnd);
+		m_windowHandle = windowHandle;
+		HWND hwnd = static_cast<HWND>(windowHandle);
 
-		RECT clientRect = { 0, 0, width, height };
+		RECT windowRect = { 0, 0, width, height };
+		AdjustWindowRect(&windowRect, WS_OVERLAPPEDWINDOW, true);
+		SetWindowPos(hwnd, nullptr, 0, 0, windowRect.right - windowRect.left, windowRect.bottom - windowRect.top, 0);
+		ShowWindow(hwnd, SW_SHOWNORMAL);
 
-		m_windowWidth = width;
-		m_windowHeight = height;
+		//화면이 작으면 요청한 크기보다 작게 만들어질 수 있어서 실제 크기를 읽는다.
+		RECT clientRect = {};
+		GetClientRect(hwnd, &clientRect);
+		m_windowWidth = clientRect.right;
+		m_windowHeight = clientRect.bottom;
 
-		AdjustWindowRect(&clientRect, WS_OVERLAPPEDWINDOW, true);
-		
-		SetWindowPos(m_hwnd, nullptr, 0, 0, clientRect.right-clientRect.left, clientRect.bottom - clientRect.top, 0);
-		ShowWindow(m_hwnd, true);
-
-		//백버퍼 만들기
-		m_backBufferBitmap = CreateCompatibleBitmap(m_hdc, m_windowWidth, m_windowHeight);
-		m_backBufferDC = CreateCompatibleDC(m_hdc);
-
-		//들고 있던 종이를 큰 종이로 바꿔든다.
-		oldBitMap = (HBITMAP)SelectObject(m_backBufferDC, m_backBufferBitmap);
+		m_renderer = std::make_unique<Renderer>();
+		if (!m_renderer->Init(windowHandle, width, height))
+		{
+			ShowError(L"Direct3D 11을 초기화하지 못했습니다.", L"엔진 초기화 오류");
+			m_renderer.reset();
+			CoUninitialize();
+			return false;
+		}
+		TextureManager::Init(m_renderer.get());
 
 		MKTime::Init(); //deltaTime 초기화
 		MKInput::Init(); //키보드 입력 초기화
-	}
-
-	void Application::ClearBackBuffer()
-	{
-		//배경 색으로 초기화
-		Rectangle(m_backBufferDC, 0, 0, m_windowWidth, m_windowHeight);
-	}
-
-	void Application::CopyRenderTarget()
-	{
-		//실제 화면으로 교체
-		BitBlt(m_hdc, 0, 0, m_windowWidth, m_windowHeight, m_backBufferDC, 0, 0, SRCCOPY);
+		return true;
 	}
 
 	void Application::Run()
@@ -79,18 +65,18 @@ namespace MK
 		LateUpdate();
 		Render();
 	}
+
 	void Application::Release()
 	{
-		//SceneManager 해제.
+		//Scene이 들고 있는 텍스처가 모두 해제된 뒤에 렌더러를 해제한다.
 		SceneManager::Release();
-
-		//GDI+ 이미지를 들고 있는 Scene들이 모두 해제된 뒤에 종료한다.
-		Gdiplus::GdiplusShutdown(m_gdiplusToken);
-		m_gdiplusToken = 0;
+		TextureManager::Release();
+		m_renderer.reset();
+		CoUninitialize();
 	}
+
 	void Application::Update()
 	{
-		// 업데이트 코드 작성
 		//키보드 입력 업데이트
 		MKInput::Update();
 		//SceneManager 업데이트.
@@ -98,21 +84,57 @@ namespace MK
 
 		MKTime::Update(); //deltaTime 업데이트
 	}
+
 	void Application::LateUpdate()
 	{
-		// 후처리 업데이트 코드 작성
-		//SceneManager 업데이트.
 		SceneManager::LateUpdate();
 	}
-	void Application::Render()
-	{	
-		//BackBuffer에 그려주기.
-		ClearBackBuffer();
-		//SceneManager 업데이트.
-		SceneManager::Render(m_backBufferDC);
-		//deltaTime 업데이트
-		MKTime::Render(m_backBufferDC); //deltaTime 업데이트
 
-		CopyRenderTarget();
+	void Application::Render()
+	{
+		if (!UpdateWindowSize())
+		{
+			return;
+		}
+
+		m_renderer->BeginFrame();
+		SceneManager::Render(*m_renderer);
+		MKTime::Render(*m_renderer); //deltaTime 출력
+		if (!m_renderer->EndFrame())
+		{
+			QuitByRenderError();
+		}
+	}
+
+	bool Application::UpdateWindowSize()
+	{
+		RECT clientRect = {};
+		GetClientRect(static_cast<HWND>(m_windowHandle), &clientRect);
+		if (clientRect.right == 0 || clientRect.bottom == 0)
+		{
+			//최소화된 상태. 그릴 곳이 없으니 CPU를 다 쓰지 않게 쉰다.
+			Sleep(10);
+			return false;
+		}
+		if (clientRect.right == m_windowWidth && clientRect.bottom == m_windowHeight)
+		{
+			return true;
+		}
+
+		m_windowWidth = clientRect.right;
+		m_windowHeight = clientRect.bottom;
+		if (!m_renderer->Resize(m_windowWidth, m_windowHeight))
+		{
+			QuitByRenderError();
+			return false;
+		}
+		return true;
+	}
+
+	void Application::QuitByRenderError()
+	{
+		//먼저 종료를 예약하면 오류 창이 바로 닫혀 버린다.
+		ShowError(L"그래픽 장치를 더 이상 쓸 수 없어 게임을 끝냅니다.", L"그리기 오류");
+		PostQuitMessage(1);
 	}
 }

@@ -6,6 +6,8 @@ void MK::Player::Init()
 	//플레이어 크기 설정
 	SetWidth(100);
 	SetHeight(100);
+	//이미지가 생기기 전까지 빨간 사각형으로 보인다.
+	GetComponent<SpriteRenderer>()->SetColor({ 1.0f, 0.0f, 0.0f, 1.0f });
 
 	SetSpeed(200.0f); // 플레이어 속도 설정
 

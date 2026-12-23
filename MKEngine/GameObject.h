@@ -5,6 +5,7 @@
 #include "Entity.h"
 #include "Transform.h"
 #include "SpriteRenderer.h"
+#include <type_traits>
 
 namespace MK
 {
@@ -16,7 +17,7 @@ namespace MK
 		virtual void Init() override;
 		virtual void Update() override;
 		virtual void LateUpdate() override;
-		virtual void Render(HDC hdc) override;
+		virtual void Render(Renderer& renderer) override;
 
         // 기존 AddComponent 함수 선언을 아래와 같이 수정
         template <typename T>

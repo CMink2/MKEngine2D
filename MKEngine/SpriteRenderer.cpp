@@ -1,72 +1,52 @@
 ﻿#include "SpriteRenderer.h"
 //실제 게임 오브젝트 관련 함수를 사용해야 하니 전방선언만으로 부족해서 include 한다.
+#include "ErrorMessage.h"
 #include "GameObject.h"
-
+#include "Renderer.h"
+#include "Texture.h"
+#include "TextureManager.h"
 
 MK::SpriteRenderer::SpriteRenderer()
+	: m_pivot(0.5f, 0.5f)
 {
-	SetGameObject(nullptr);
-	m_hBrush = nullptr;
-	m_oldBrush = nullptr;
-	m_hPen = nullptr;
-	m_oldPen = nullptr;
-}
-MK::SpriteRenderer::SpriteRenderer(GameObject* gameObject)
-{
-	SetGameObject(gameObject);
-	m_hBrush = nullptr;
-	m_oldBrush = nullptr;
-	m_hPen = nullptr;
-	m_oldPen = nullptr;
 }
 
 MK::SpriteRenderer::~SpriteRenderer()
 {
 }
 
-void MK::SpriteRenderer::Render(HDC hdc)
+void MK::SpriteRenderer::Render(Renderer& renderer)
 {
-	Transform* tr = GetGameObject().GetComponent<Transform>();
-	Vector pos = tr->GetPosition();
-
-	//이미지가 있는지 확인한다.
-	if (m_Image != nullptr)
+	//크기를 따로 정하지 않았으면 이미지 크기를 쓴다.
+	float width = GetGameObject().GetWidth();
+	float height = GetGameObject().GetHeight();
+	if (m_texture != nullptr && width <= 0.0f && height <= 0.0f)
 	{
-		Gdiplus::Graphics graphcis(hdc);
-		graphcis.DrawImage(m_Image.get(), Gdiplus::Rect(pos.GetX(), pos.GetY(), m_Image->GetWidth(), m_Image->GetHeight()));
+		width = (float)m_texture->GetWidth();
+		height = (float)m_texture->GetHeight();
+	}
+
+	const Rect rect = { -width * m_pivot.GetX(), -height * m_pivot.GetY(), width, height };
+	const Placement placement = GetGameObject().GetComponent<Transform>()->GetPlacement();
+	if (m_texture != nullptr)
+	{
+		renderer.DrawSprite(*m_texture, rect, placement, m_color);
 	}
 	else
 	{
-		m_hBrush = CreateSolidBrush(RGB(255, 0, 0)); //빨간색 브러시 생성 (배경 색)
-		m_oldBrush = (HBRUSH)SelectObject(hdc, m_hBrush); //브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
-
-		m_hPen = CreatePen(PS_SOLID, 5, RGB(0, 255, 0)); //초록색 펜 생성 (선 색)
-		m_oldPen = (HPEN)SelectObject(hdc, m_hPen); //펜 선택 (이거 반환값이 있다. 이전 펜을 반환한다.)
-		
-		//GameObject 그리기.
-		Rectangle(hdc, pos.GetX() - GetGameObject().GetWidth() / (float)2.f, pos.GetY() - GetGameObject().GetHeight() / (float)2.f,
-			pos.GetX() + GetGameObject().GetWidth() / (float)2.f, pos.GetY() + GetGameObject().GetHeight() / (float)2.f);
-
-		SelectObject(hdc, m_oldBrush); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
-		SelectObject(hdc, m_oldPen); //이전 브러시 선택 (이거 반환값이 있다. 이전 브러시를 반환한다.)
-		DeleteObject(m_hBrush);		//사용한 브러시 삭제
-		DeleteObject(m_hPen);			//사용한 펜 삭제
+		renderer.DrawRect(rect, placement, m_color);
 	}
 }
 
 bool MK::SpriteRenderer::ImageLoad(const std::wstring& path)
 {
-	std::unique_ptr<Gdiplus::Image> image(Gdiplus::Image::FromFile(path.c_str()));
-
-	//FromFile은 실패해도 nullptr이 아닐 수 있어서 상태까지 확인해야 한다.
-	if (image == nullptr || image->GetLastStatus() != Gdiplus::Ok)
+	std::shared_ptr<Texture> texture = TextureManager::Load(path);
+	if (texture == nullptr)
 	{
-		MessageBox(nullptr, (L"이미지를 불러오지 못했습니다.\n" + path).c_str(), L"이미지 로드 오류", MB_OK);
+		ShowError(L"이미지를 불러오지 못했습니다.\n" + path, L"이미지 로드 오류");
 		return false;
 	}
 
-	m_Image = std::move(image);
+	m_texture = std::move(texture);
 	return true;
 }
-
-

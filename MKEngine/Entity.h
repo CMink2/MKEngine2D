@@ -3,6 +3,8 @@
 
 namespace MK 
 {
+	class Renderer;
+
 	class Entity
 	{
 	public:
@@ -11,7 +13,7 @@ namespace MK
 		virtual void Init();
 		virtual void Update();
 		virtual void LateUpdate();
-		virtual void Render(HDC hdc);
+		virtual void Render(Renderer& renderer);
 
 		void SetName(const std::wstring& name);
 	private:

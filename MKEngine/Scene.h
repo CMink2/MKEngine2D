@@ -14,7 +14,7 @@ namespace MK
 		virtual void Init();
 		virtual void Update();
 		virtual void LateUpdate();
-		virtual void Render(HDC hdc);
+		virtual void Render(Renderer& renderer);
 
 		virtual void OnEnter();
 		virtual void OnExit();

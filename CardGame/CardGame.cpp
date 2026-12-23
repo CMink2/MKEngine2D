@@ -147,7 +147,11 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
 
-   app.Init(hWnd, 1600, 900); //엔진 초기화
+   //엔진 초기화
+   if (!app.Init(hWnd, 1600, 900))
+   {
+      return FALSE;
+   }
 
    //게임의 Scene을 등록하고 첫 화면으로 들어간다.
    MK::LoadScene();

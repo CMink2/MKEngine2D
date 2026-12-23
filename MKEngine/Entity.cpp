@@ -18,4 +18,4 @@ void MK::Entity::SetName(const std::wstring& name)
 void MK::Entity::Init() {}
 void MK::Entity::Update() {}
 void MK::Entity::LateUpdate() {}
-void MK::Entity::Render(HDC hdc) {}
+void MK::Entity::Render(Renderer&) {}

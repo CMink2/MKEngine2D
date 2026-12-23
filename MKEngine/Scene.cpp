@@ -1,4 +1,5 @@
 ﻿#include "Scene.h"
+#include "ErrorMessage.h"
 
 MK::Scene::Scene()
 	: m_layers{}
@@ -45,11 +46,11 @@ void MK::Scene::LateUpdate()
 	}
 }
 
-void MK::Scene::Render(HDC hdc)
+void MK::Scene::Render(Renderer& renderer)
 {
 	for (Layer* layer : m_layers)
 	{
-		layer->Render(hdc);
+		layer->Render(renderer);
 	}
 }
 
@@ -67,7 +68,7 @@ void MK::Scene::AddGameObject(GameObject* obj, LayerType layerType)
 {
 	if (obj == nullptr)
 	{
-		MessageBox(nullptr, L"게임 오브젝트가 nullptr입니다.", L"GameObject 추가 오류", MB_OK);
+		ShowError(L"게임 오브젝트가 nullptr입니다.", L"GameObject 추가 오류");
 		return;
 	}
 

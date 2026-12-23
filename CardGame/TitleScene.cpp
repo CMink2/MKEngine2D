@@ -8,6 +8,7 @@ MK::TitleScene::TitleScene()
 	//배경 오브젝트. 레이어가 순서를 정해주니 추가 순서는 상관없다.
 	m_backGround = new GameObject();
 	m_backGround->GetComponent<SpriteRenderer>()->ImageLoad(L"Image/SceneImage/SceneImage_titleBackGround.png");
+	m_backGround->GetComponent<SpriteRenderer>()->SetPivot(0.0f, 0.0f);
 	AddGameObject(m_backGround, LayerType::Background);
 }
 

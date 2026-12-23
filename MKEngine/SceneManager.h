@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "CommonInclude.h"
+#include "ErrorMessage.h"
 #include "Scene.h"
 #include <map>
 namespace MK
@@ -13,7 +14,7 @@ namespace MK
 			//같은 이름이 이미 있으면 map에 들어가지 못하니 만들지 않는다.
 			if (mScenes.find(name) != mScenes.end())
 			{
-				MessageBox(nullptr, L"이미 있는 Scene 이름입니다.", L"Scene 이름 오류", MB_OK);
+				ShowError(L"이미 있는 Scene 이름입니다.", L"Scene 이름 오류");
 				return nullptr;
 			}
 
@@ -30,7 +31,7 @@ namespace MK
 		static void Start(const std::wstring& firstSceneName);
 		static void Update();
 		static void LateUpdate();
-		static void Render(HDC hdc);
+		static void Render(Renderer& renderer);
 		static void Release();	//모든 Scene 해제. Application::Release에서 부른다.
 
 		static void ChangeScene(const std::wstring& name);
