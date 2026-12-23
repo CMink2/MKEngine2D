@@ -41,7 +41,7 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 ## 구현 규칙
 
 - **멤버 변수는 반드시 `m_` 접두사 + camelCase**로 쓴다. static 멤버도 같다. 예: `m_hwnd`, `m_deltaTime`, `m_windowWidth`. 지역 변수·매개변수에는 붙이지 않는다.
-- **파일 인코딩은 UTF-8(BOM)로 통일한다.** 모든 .h/.cpp는 UTF-8(BOM)이고, 두 프로젝트에 `/utf-8` 컴파일 옵션과 `.editorconfig`(charset = utf-8-bom)가 설정되어 있다. 새 파일도 UTF-8(BOM)으로 만들고, CP949 등 다른 인코딩으로 저장하지 않는다. 한글 주석은 그대로 써도 된다. 단, `GameEngineDemo.rc`는 리소스 컴파일러 형식(UTF-16)이라 인코딩을 바꾸지 않는다.
+- **파일 인코딩은 UTF-8(BOM)로 통일한다.** 모든 .h/.cpp는 UTF-8(BOM)이고, 두 프로젝트에 `/utf-8` 컴파일 옵션과 `.editorconfig`(charset = utf-8-bom)가 설정되어 있다. 새 파일도 UTF-8(BOM)으로 만들고, CP949 등 다른 인코딩으로 저장하지 않는다. 한글 주석은 그대로 써도 된다. 단, `CardGame.rc`는 리소스 컴파일러 형식(UTF-16)이라 인코딩을 바꾸지 않는다.
 - `windows.h`는 Platform의 `.cpp`와 내부 헤더에만 include한다. 공개 헤더에 `HWND` 등이 보이면 안 된다. 필요하면 불투명 핸들이나 PImpl을 쓴다.
 - `windows.h` include 전에 `WIN32_LEAN_AND_MEAN`, `NOMINMAX`를 정의한다.
 - 소유는 `std::unique_ptr`, RAII로 자원을 정리한다.
