@@ -8,24 +8,35 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
-    <ClInclude Include="GameEngineDemo.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayScene.h" />
+    <ClInclude Include="SceneLoader.h" />
+    <ClInclude Include="TitleScene.h" />
+    <ClInclude Include="CardGame.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="GameEngineDemo.rc">
+    <ResourceCompile Include="CardGame.rc">
       <Filter>리소스 파일</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
+    <Image Include="Image\SceneImage\SceneImage_titleBackGround.png">
+      <Filter>리소스 파일</Filter>
+    </Image>
     <Image Include="small.ico">
       <Filter>리소스 파일</Filter>
     </Image>
-    <Image Include="GameEngineDemo.ico">
+    <Image Include="CardGame.ico">
       <Filter>리소스 파일</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GameEngineDemo.cpp" />
+    <ClCompile Include="CardGame.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayScene.cpp" />
+    <ClCompile Include="SceneLoader.cpp" />
+    <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
 </Project>

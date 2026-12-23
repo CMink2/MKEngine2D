@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Commoninclude.h"
+#include "CommonInclude.h"
 #include "Scene.h"
 #include <map>
 namespace MK
@@ -26,11 +26,12 @@ namespace MK
 
 			return result;
 		}
-		static void Init();
+		//게임이 CreateScene으로 Scene을 모두 등록한 뒤 한 번 부른다. 모든 Scene을 Init하고 첫 Scene으로 들어간다.
+		static void Start(const std::wstring& firstSceneName);
 		static void Update();
 		static void LateUpdate();
 		static void Render(HDC hdc);
-		static void Release();	//모든 Scene 해제. GdiplusShutdown 전에 불러야 한다.
+		static void Release();	//모든 Scene 해제. Application::Release에서 부른다.
 
 		static void ChangeScene(const std::wstring& name);
 	private:

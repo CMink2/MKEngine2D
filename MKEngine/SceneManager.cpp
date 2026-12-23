@@ -1,5 +1,4 @@
 ﻿#include "SceneManager.h"
-#include "SceneLoader.h"
 
 namespace MK 
 {
@@ -7,11 +6,8 @@ namespace MK
 	std::map<std::wstring, std::unique_ptr<Scene>> SceneManager::mScenes = {};
 	Scene* SceneManager::activeScene = nullptr;
 
-	void SceneManager::Init()
-	{		
-		//Scene 꼭 여기서 불러와야됨.
-		LoadScene();
-
+	void SceneManager::Start(const std::wstring& firstSceneName)
+	{
 		for (auto& pair : mScenes)
 		{
 			// pair.first  : 키   (std::wstring, 씬 이름)
@@ -19,8 +15,8 @@ namespace MK
 			pair.second->Init();
 		}
 
-		//활성화 Scene 초기화.
-		ChangeScene(L"TitleScene");
+		//첫 Scene으로 들어간다.
+		ChangeScene(firstSceneName);
 	}
 
 	void SceneManager::Update()

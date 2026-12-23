@@ -1,16 +1,15 @@
-﻿// GameEngineDemo.cpp : 애플리케이션에 대한 진입점을 정의합니다.
+﻿// CardGame.cpp : 애플리케이션에 대한 진입점을 정의합니다.
 //
 
 #include "framework.h"
-#include "GameEngineDemo.h"
-#include "..//MK_Code//Application.h"
+#include "CardGame.h"
+#include "SceneLoader.h"
+#include "MKEngine/Application.h"
+#include "MKEngine/SceneManager.h"
 
 #define MAX_LOADSTRING 100
 
 // 전역 변수:
-ULONG_PTR gpToken;
-Gdiplus::GdiplusStartupInput gpsi;
-
 HINSTANCE hInst;                                // 현재 인스턴스입니다.
 WCHAR szTitle[MAX_LOADSTRING];                  // 제목 표시줄 텍스트입니다.
 WCHAR szWindowClass[MAX_LOADSTRING];            // 기본 창 클래스 이름입니다.
@@ -37,7 +36,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
 
     // 전역 문자열을 초기화합니다.
     LoadStringW(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
-    LoadStringW(hInstance, IDC_GAMEENGINEDEMO, szWindowClass, MAX_LOADSTRING);
+    LoadStringW(hInstance, IDC_CARDGAME, szWindowClass, MAX_LOADSTRING);
     MyRegisterClass(hInstance);
 
     // 애플리케이션 초기화를 수행합니다:
@@ -46,7 +45,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
         return FALSE;
     }
 
-    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_GAMEENGINEDEMO));
+    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CARDGAME));
 
     MSG msg;
        
@@ -90,10 +89,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, //현재 윈도우의 핸들
         }
     }
 
-    //GDI+ 이미지를 들고 있는 Scene들을 GDI+ 종료 전에 먼저 해제한다.
     app.Release();
 
-    Gdiplus::GdiplusShutdown(gpToken);
     return (int) msg.wParam;
 }
 
@@ -115,10 +112,10 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
     wcex.cbClsExtra     = 0;
     wcex.cbWndExtra     = 0;
     wcex.hInstance      = hInstance;
-    wcex.hIcon          = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_GAMEENGINEDEMO));
+    wcex.hIcon          = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_CARDGAME));
     wcex.hCursor        = LoadCursor(nullptr, IDC_ARROW);
     wcex.hbrBackground  = (HBRUSH)(COLOR_WINDOW+1);
-    wcex.lpszMenuName   = MAKEINTRESOURCEW(IDC_GAMEENGINEDEMO);
+    wcex.lpszMenuName   = MAKEINTRESOURCEW(IDC_CARDGAME);
     wcex.lpszClassName  = szWindowClass;
     wcex.hIconSm        = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
 
@@ -150,9 +147,11 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
 
-   Gdiplus::GdiplusStartup(&gpToken, &gpsi, NULL);
+   app.Init(hWnd, 1600, 900); //엔진 초기화
 
-   app.Init(hWnd, 1600, 900); //애플리케이션 초기화
+   //게임의 Scene을 등록하고 첫 화면으로 들어간다.
+   MK::LoadScene();
+   MK::SceneManager::Start(L"TitleScene");
 
    return TRUE;
 }

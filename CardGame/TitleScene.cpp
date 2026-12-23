@@ -1,13 +1,13 @@
 ﻿#include "TitleScene.h"
-#include "SceneManager.h"
-#include "MKInput.h"
+#include "MKEngine/SceneManager.h"
+#include "MKEngine/MKInput.h"
 
 MK::TitleScene::TitleScene()
 	: m_backGround(nullptr)
 {
 	//배경 오브젝트. 레이어가 순서를 정해주니 추가 순서는 상관없다.
 	m_backGround = new GameObject();
-	m_backGround->GetComponent<SpriteRenderer>()->ImageLoad(L"../MK_Code/Image/SceneImage/SceneImage_titleBackGround.png");
+	m_backGround->GetComponent<SpriteRenderer>()->ImageLoad(L"Image/SceneImage/SceneImage_titleBackGround.png");
 	AddGameObject(m_backGround, LayerType::Background);
 }
 

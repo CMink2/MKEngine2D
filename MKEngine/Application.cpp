@@ -12,7 +12,8 @@ namespace MK
 		m_backBufferDC(nullptr),
 		m_windowWidth(0),
 		m_windowHeight(0),
-		oldBitMap(nullptr)
+		oldBitMap(nullptr),
+		m_gdiplusToken(0)
 	{
 		//생성자 코드 작성
 	}
@@ -31,6 +32,10 @@ namespace MK
 	void Application::Init(HWND hwnd, int width, int height)
 	{
 		// 초기화 코드 작성
+		//Scene이 이미지를 불러오기 전에 GDI+가 시작되어 있어야 한다.
+		Gdiplus::GdiplusStartupInput gdiplusInput;
+		Gdiplus::GdiplusStartup(&m_gdiplusToken, &gdiplusInput, nullptr);
+
 		m_hwnd = hwnd;
 		m_hdc = GetDC(hwnd);
 
@@ -53,9 +58,6 @@ namespace MK
 
 		MKTime::Init(); //deltaTime 초기화
 		MKInput::Init(); //키보드 입력 초기화
-
-		//SceneManager 초기화.
-		SceneManager::Init();
 	}
 
 	void Application::ClearBackBuffer()
@@ -81,6 +83,10 @@ namespace MK
 	{
 		//SceneManager 해제.
 		SceneManager::Release();
+
+		//GDI+ 이미지를 들고 있는 Scene들이 모두 해제된 뒤에 종료한다.
+		Gdiplus::GdiplusShutdown(m_gdiplusToken);
+		m_gdiplusToken = 0;
 	}
 	void Application::Update()
 	{
